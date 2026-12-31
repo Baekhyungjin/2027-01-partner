@@ -11,3 +11,8 @@ var f=e.target.closest('[data-f]');if(f){var p=f.closest('.panel');p.querySelect
 tabs.forEach(function(t,i){t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click()})});
 var h=location.hash.slice(1);show(h||'all',!!h);window.addEventListener('hashchange',function(){show(location.hash.slice(1),true)});
 })();
+(function(){var a=document.getElementById('bgm'),b=document.getElementById('music'),t=document.getElementById('musicText');if(!a||!b)return;
+a.volume=.4;function ui(){b.classList.toggle('on',!a.paused);t.textContent=a.paused?'음악 듣기':'음악 끄기'}
+a.addEventListener('play',ui);a.addEventListener('pause',ui);a.addEventListener('error',function(){b.classList.remove('on');t.textContent='음악을 불러오지 못했습니다'});
+b.addEventListener('click',function(){if(a.paused){t.textContent='불러오는 중';var p=a.play();if(p)p.catch(ui)}else a.pause()});
+})();

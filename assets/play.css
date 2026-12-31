@@ -31,19 +31,9 @@
 .draw.spin h4{filter:blur(1.2px);color:var(--mute)}.draw.spin pre,.draw.spin button,.draw.spin .from{visibility:hidden}
 .draw.hit h4,.draw.hit pre,.draw.hit .from{animation:rise .5s cubic-bezier(.2,.75,.2,1) both}.draw.hit pre{animation-delay:.08s}@keyframes rise{from{transform:translateY(14px);opacity:0}}
 .draw.idle button{display:none}
-/* 새해 인사 카드 */
-.f{display:block;margin-top:20px}.f>span{display:block;margin-bottom:6px;font-weight:700;color:var(--navy);font-size:16px}
-.f input,.f textarea{width:100%;padding:13px 16px;border:1px solid #94A3B8;border-radius:10px;background:#fff;color:var(--navy);font:17px/1.6 var(--font)}.f textarea{min-height:132px;resize:vertical;display:block}.f ::placeholder{color:#64748B}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.mic{display:inline-flex;align-items:center;gap:10px;margin-top:10px;min-height:50px;padding:0 22px;border:0;border-radius:25px;background:var(--navy);color:#fff;font-weight:700;font-size:16px}.mic:hover{background:var(--deep)}.mic svg{width:20px;height:20px}
-.mic[hidden],.btn[hidden]{display:none}.mic.on{background:#B4159F}.mic.on svg{animation:beat 1s ease-in-out infinite alternate}@keyframes beat{to{transform:scale(1.25)}}
-.hint{margin-top:10px;font-size:15px;line-height:1.6;color:var(--mute)}
-.sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;border:0;padding:0;margin-inline:0;min-width:0}.sw legend{padding:0;margin-bottom:6px;font-weight:700;color:var(--navy);font-size:16px}
-.sw button{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px 0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;font-weight:600;color:var(--navy)}.sw i{width:26px;height:26px;border-radius:6px;border:1px solid rgba(17,24,39,.16)}.sw button[aria-pressed=true]{border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
-.cardbox{perspective:1300px;position:sticky;top:88px}.cardbox img{width:100%;max-width:440px;margin-inline:auto;aspect-ratio:4/5;background:#fff;box-shadow:0 34px 60px -34px rgba(17,24,39,.55),0 0 0 1px rgba(17,24,39,.08);transition:transform .25s ease-out;-webkit-touch-callout:default}
-@media(max-width:900px){.two.bookrow,.play{grid-template-columns:1fr;gap:36px}.cardbox{position:static}}
+@media(max-width:900px){.two.bookrow,.play{grid-template-columns:1fr;gap:36px}}
 @media(max-width:640px){.fold{flex-direction:column;height:495px}.fold button{border:1px solid var(--line);border-top-width:0;width:100%}.fold button:first-child{border-top-width:1px;border-radius:12px 12px 0 0}.fold button:last-child{border-radius:0 0 12px 12px}.fold button[aria-pressed=true]{flex-grow:4.17}.fold img{width:100%;height:auto}.fold span{inset:0 16px;flex-direction:row}.fold em{writing-mode:horizontal-tb}.fold button:nth-child(n)::after{background:linear-gradient(rgba(17,24,39,.07),rgba(17,24,39,0) 60%)}.fold button:nth-child(even)::after{background:linear-gradient(0deg,rgba(17,24,39,.07),rgba(17,24,39,0) 60%)}
 .music.mini{padding:0;width:48px;justify-content:center;gap:0}.music.mini #musicText{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .fold.pre button:nth-child(odd){transform:rotateX(-70deg)}.fold.pre button:nth-child(even){transform:rotateX(70deg)}
-.draw{min-height:390px}.draw h4{font-size:21px}.pair{grid-template-columns:1fr;gap:0}.mic{width:100%;justify-content:center}}
-@media(prefers-reduced-motion:reduce){.draw.hit *,.mic.on svg{animation:none!important}}
+.draw{min-height:390px}.draw h4{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.draw.hit *{animation:none!important}}

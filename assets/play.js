@@ -64,36 +64,4 @@ function end(){c.classList.remove('spin');k.textContent=r.k;h.textContent=r.h;pr
 if(calm)return end();c.classList.add('spin');var w=45;(function spin(){var x=pool[Math.floor(Math.random()*pool.length)];h.textContent=x.h;k.textContent=x.k;w*=1.17;if(w<230)setTimeout(spin,w);else setTimeout(end,w)})()
 }).catch(function(){busy=false;h.textContent='프롬프트를 불러오지 못했습니다';pre.textContent='AI 동향보고서에서 60개를 모두 보실 수 있습니다.'})}
 btn.addEventListener('click',pick)})();
-
-/* 5. 말로 만드는 새해 인사 카드 */
-(function(){var img=$('#cardImg');if(!img)return;var to=$('#cTo'),tx=$('#cTx'),fr=$('#cFr'),mic=$('#mic'),hint=$('#micHint'),st=$('#cSt'),style='white',blob=null,url='',W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d'),FT='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif',SAMPLE='새해에도 하나님의 평안이 댁에 가득하기를 기도합니다.';
-var S={white:{bg:['#FFFFFF','#FFFFFF'],t:'#111827',a:'#154FDF',w:['#EA48E1','#A8AEFE','#1580FD']},night:{bg:['#111827','#1B2A55'],t:'#FFFFFF',a:'#C3C8FF',w:['#EA48E1','#A8AEFE','#1580FD']},dawn:{bg:['#FBD3F7','#CFE2FF'],t:'#111827',a:'#7A1573',w:['#111827','#1E3A8A','#111827']}};
-function seq(s){var o=[];for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);if(/\s/.test(s[i]))o.push(.05);else if(c>=0xAC00&&c<=0xD7A3){c-=0xAC00;o.push(.25+.75*Math.floor(c/588)/18,.2+.8*Math.floor(c%588/28)/20,.12+.8*(c%28)/27)}else o.push(.2+(c*37%80)/100)}return o.length?o:[.1]}
-function wrap(t,w){var L=[];t.split('\n').forEach(function(p){var l='';p.split(' ').forEach(function(q){var n=l?l+' '+q:q;if(x.measureText(n).width<=w){l=n;return}if(l){L.push(l);l=''}while(x.measureText(q).width>w){var k=q.length;while(k>1&&x.measureText(q.slice(0,k)).width>w)k--;L.push(q.slice(0,k));q=q.slice(k)}l=q});L.push(l)});return L}
-function fit(t,sz,w,wt){do{x.font=(wt||700)+' '+sz+'px '+FT;if(x.measureText(t).width<=w)break;sz-=2}while(sz>22)}
-var tick=0;function draw(){var my=++tick,msg=tx.value.trim()||SAMPLE,a=to.value.trim(),b=fr.value.trim(),all=msg+a+b+'2027 새해 인사';
-var ready=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('700 60px "Pretendard Variable"',all),document.fonts.load('600 60px "Pretendard Variable"',all)]),new Promise(function(r){setTimeout(r,2500)})]).catch(function(){}):Promise.resolve();
-ready.then(function(){if(my!==tick)return;var s=S[style],g=x.createLinearGradient(0,0,W*.6,H);g.addColorStop(0,s.bg[0]);g.addColorStop(1,s.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);x.textBaseline='alphabetic';if('letterSpacing' in x)x.letterSpacing='-1.5px';
-x.fillStyle=s.a;x.font='700 36px '+FT;x.fillText('2027 새해 인사',90,136);x.fillStyle=s.t;var y=250;if(a){fit(a,50,W-180);x.fillText(a,90,y);y+=70}
-var room=960-y,sz=88,L,lh;do{x.font='700 '+sz+'px '+FT;L=wrap(msg,W-180);lh=sz*1.42;sz-=2}while(L.length*lh>room&&sz>30);y+=sz*.95;L.forEach(function(l,i){x.fillText(l,90,y+i*lh)});
-var q=seq(msg),N=60,gap=(W-180)/N,wg=x.createLinearGradient(90,0,W-90,0);wg.addColorStop(0,s.w[0]);wg.addColorStop(.5,s.w[1]);wg.addColorStop(1,s.w[2]);x.fillStyle=wg;
-for(var i=0;i<N;i++){var u=i/(N-1)*(q.length-1),k=Math.floor(u),v=q[k]+((q[k+1]===undefined?q[k]:q[k+1])-q[k])*(u-k),h=14+146*v,X=90+i*gap,wd=gap*.5;x.beginPath();if(x.roundRect)x.roundRect(X,1170-h,wd,h,wd/2);else x.rect(X,1170-h,wd,h);x.fill()}
-if(b){x.fillStyle=s.t;fit(b,40,W-180,600);x.textAlign='right';x.fillText(b,W-90,1262);x.textAlign='left'}
-cv.toBlob(function(bl){if(!bl||my!==tick)return;blob=bl;var o=url;url=URL.createObjectURL(bl);img.src=url;img.alt='새해 인사 카드. '+(a?a+', ':'')+msg+(b?' '+b:'');if(o)setTimeout(function(){URL.revokeObjectURL(o)},1500)},'image/jpeg',.93)})}
-var tm;[to,tx,fr].forEach(function(e){e.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(draw,90)})});
-$$('#cSw button').forEach(function(b){b.addEventListener('click',function(){style=b.dataset.s;$$('#cSw button').forEach(function(y){y.setAttribute('aria-pressed',y===b)});draw()})});
-seen(img,draw,'500px');
-if(matchMedia('(hover:hover)').matches&&!calm){var cb=$('.cardbox');cb.addEventListener('pointermove',function(e){var r=img.getBoundingClientRect(),u=(e.clientX-r.left)/r.width-.5,v=(e.clientY-r.top)/r.height-.5;img.style.transform='rotateY('+(u*9).toFixed(1)+'deg) rotateX('+(-v*7).toFixed(1)+'deg)'});cb.addEventListener('pointerleave',function(){img.style.transform=''})}
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,TYPE='휴대폰 글자판의 마이크 단추로 말씀하셔도 됩니다.',ml=$('b',mic),rec=null,inapp=/KAKAOTALK|NAVER\(inapp|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
-if(!SR||inapp){mic.hidden=true;hint.textContent='인사말 칸을 누르고 '+TYPE}
-else mic.addEventListener('click',function(){if(rec){rec.stop();return}var au=$('#bgm');if(au&&!au.paused)au.pause();var pre=tx.value.trim(),bad='';rec=new SR();rec.lang='ko-KR';rec.interimResults=true;rec.continuous=!/Android/i.test(navigator.userAgent);
-rec.onstart=function(){mic.classList.add('on');ml.textContent='말하기 마치기';hint.textContent='듣고 있습니다. 편하게 말씀해 주세요.'};
-rec.onresult=function(e){var s='';for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;tx.value=((pre?pre+' ':'')+s.trim()).slice(0,tx.maxLength);draw()};
-rec.onerror=function(e){bad=e.error==='no-speech'?'소리가 들리지 않았습니다. 다시 눌러 말씀해 주세요.':e.error==='aborted'?'':e.error==='not-allowed'?'마이크 사용이 막혀 있습니다. '+TYPE:'음성 인식을 쓸 수 없습니다. '+TYPE};
-rec.onend=function(){rec=null;mic.classList.remove('on');ml.textContent=tx.value.trim()?'이어서 말하기':'말로 쓰기';hint.textContent=bad||'고칠 곳은 위 칸에서 바로 고치시면 됩니다.'};
-try{rec.start()}catch(e){rec=null;hint.textContent='음성 인식을 쓸 수 없습니다. '+TYPE}});
-function file(){return new File([blob],'2027_새해인사카드.jpg',{type:'image/jpeg'})}
-$('#cSave').addEventListener('click',function(){if(!blob)return;var l=document.createElement('a');l.href=url;l.download='2027_새해인사카드.jpg';document.body.appendChild(l);l.click();l.remove();st.textContent='카드를 저장했습니다. 휴대폰에 보이지 않으면 카드 그림을 길게 눌러 저장해 주세요.'});
-var sh=$('#cShare');try{if(navigator.canShare&&navigator.canShare({files:[new File(['a'],'a.jpg',{type:'image/jpeg'})]}))sh.hidden=false}catch(e){}
-sh.addEventListener('click',function(){if(blob)navigator.share({files:[file()]}).catch(function(e){if(e.name!=='AbortError')st.textContent='바로 보내지 못했습니다. 카드 저장을 눌러 주세요.'})})})();
 })();

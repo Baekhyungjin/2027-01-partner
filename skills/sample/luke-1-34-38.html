@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>누가복음 1장 34–38절 · 6페이지 성경 연구·설교 스튜디오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F8FAFC;
+    --surface-2: #F1F5F9;
+    --border: #E2E8F0;
+    --border-soft: #EEF2F6;
+    --ink: #111827;
+    --body: #334155;
+    --muted: #475569;
+    --subtle: #64748B;
+    --accent: #154FDF;
+    --accent-mid: #1580FD;
+    --accent-soft: #EFF6FF;
+    --magenta: #EA48E1;
+    --sf-grad: linear-gradient(115deg, #EA48E1 0%, #FA8AF9 18%, #A8AEFE 48%, #6496FD 68%, #1580FD 84%, #154FDF 100%);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Noto Serif KR', Georgia, serif;
+    --base-size: 15.5px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: var(--font-sans);
+    font-size: var(--base-size);
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Pulpit large text mode */
+  body.pulpit-mode {
+    --base-size: 19px;
+    line-height: 1.88;
+  }
+  body.pulpit-mode h1 { font-size: 2.35rem; }
+  body.pulpit-mode h2 { font-size: 1.65rem; }
+  body.pulpit-mode h3 { font-size: 1.32rem; }
+  body.pulpit-mode .verse-quote { font-size: 1.24rem; }
+
+  /* Top Soft Fusion hairline & subtle ambient glow */
+  .sf-hairline {
+    height: 3.5px;
+    width: 100%;
+    background: var(--sf-grad);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+  }
+  .sf-ambient {
+    position: fixed;
+    top: -120px;
+    right: -120px;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    background: var(--sf-grad);
+    opacity: 0.06;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Sticky header */
+  header.studio-header {
+    position: sticky;
+    top: 3.5px;
+    z-index: 900;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 20px 0;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+  }
+  .brand-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .passage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent);
+  }
+  .studio-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .studio-sub {
+    font-size: 0.82rem;
+    color: var(--subtle);
+    font-weight: 500;
+  }
+  .header-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tool-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+  }
+  .tool-btn:hover {
+    background: var(--surface);
+    border-color: #CBD5E1;
+  }
+  .tool-btn.active {
+    background: var(--accent-soft);
+    border-color: #93C5FD;
+    color: var(--accent);
+  }
+
+  /* 6-Tab Nav */
+  nav.tab-nav {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  nav.tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 10px 14px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+    transition: color 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn .tab-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--subtle);
+    background: var(--surface-2);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .tab-btn.active .tab-num {
+    color: #fff;
+    background: var(--accent);
+  }
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--sf-grad);
+  }
+
+  /* Main Container */
+  main.studio-main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 20px 72px;
+    position: relative;
+    z-index: 1;
+  }
+  .page-panel { display: none; animation: fadeIn 0.22s ease; }
+  .page-panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero section per page */
+  .page-hero {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .page-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .page-hero h1 {
+    font-size: 1.95rem;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.025em;
+    line-height: 1.28;
+    margin: 0 0 10px;
+  }
+  .page-hero p.lead {
+    margin: 0;
+    color: var(--muted);
+    max-width: 820px;
+    font-size: 1.02rem;
+  }
+
+  /* Scripture callout (Noto Serif KR) */
+  .scripture-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin: 0 0 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .scripture-box::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--sf-grad);
+  }
+  .scripture-meta {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .verse-quote {
+    font-family: var(--font-serif);
+    font-size: 1.06rem;
+    line-height: 1.92;
+    color: var(--ink);
+    margin: 0;
+  }
+  .verse-quote .vnum {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    vertical-align: super;
+    margin-right: 3px;
+  }
+
+  /* Cards & Sections */
+  .section-block {
+    margin-bottom: 34px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sec-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #DBEAFE;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-soft {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .card p { margin: 0 0 12px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 900px) {
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .page-hero h1 { font-size: 1.55rem; }
+  }
+
+  /* Chiasm / Structure visual */
+  .chiasm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chiasm-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .chiasm-row.lvl-1 { margin-left: 24px; }
+  .chiasm-row.lvl-2 { margin-left: 48px; background: var(--accent-soft); border-color: #BFDBFE; }
+  .chiasm-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 44px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 6px;
+  }
+  .chiasm-row.lvl-2 .chiasm-tag {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  @media (max-width: 640px) {
+    .chiasm-row.lvl-1 { margin-left: 10px; }
+    .chiasm-row.lvl-2 { margin-left: 20px; }
+  }
+
+  /* Map UI (Page 01) */
+  .map-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .map-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--body);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pill-btn:hover { background: var(--surface); border-color: #CBD5E1; color: var(--ink); }
+  .pill-btn.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .map-shell {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  #geoMap {
+    width: 100%;
+    height: 520px;
+    transition: height 0.25s ease;
+    z-index: 1;
+  }
+  #geoMap.expanded {
+    height: 76vh;
+    min-height: 580px;
+  }
+  .map-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .place-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .place-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 13px 14px;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .place-card h4 { margin: 0; font-size: 0.96rem; color: var(--ink); }
+  .place-card p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+  .place-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .mini-link {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mini-link:hover { background: var(--accent-soft); border-color: #93C5FD; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  table.data-table th {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.data-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+  table.data-table tr:last-child td { border-bottom: none; }
+  .greek-word {
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .tag-chip {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .tag-chip.key {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--subtle);
+    margin-right: 4px;
+  }
+
+  /* Commentary cards (Page 02) */
+  .comm-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    background: var(--bg);
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .comm-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .comm-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .comm-meta {
+    font-size: 12.5px;
+    color: var(--subtle);
+    margin-top: 2px;
+  }
+  .comm-summary {
+    margin: 0 0 12px;
+    color: var(--body);
+  }
+  .comm-pastoral {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+  }
+  .comm-full {
+    display: none;
+    margin-top: 12px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    line-height: 1.82;
+    color: var(--body);
+  }
+  .comm-full.open { display: block; }
+  .comm-full p { margin: 0 0 11px; }
+  .comm-full p:last-child { margin-bottom: 0; }
+  .orig-page {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: #fff;
+    border: 1px solid #DBEAFE;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+
+  /* Page 03 Verse Exegesis */
+  .exegesis-verse {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    background: var(--bg);
+  }
+  .exegesis-verse-top {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .v-badge {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--ink);
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .exegesis-quote {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 1.02rem;
+  }
+
+  /* Page 04 Core Summary */
+  .proposition-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .proposition-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--sf-grad);
+  }
+  .proposition-text {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.65;
+    margin: 6px 0 0;
+  }
+  .kw-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    background: var(--bg);
+  }
+  .kw-greek {
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 1.15rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .kw-card h3 { margin: 4px 0 6px; font-size: 1.05rem; color: var(--ink); }
+  .kw-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+  /* Page 05 Sermon Cuesheet */
+  .sermon-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 768px) { .sermon-meta-grid { grid-template-columns: repeat(2, 1fr); } }
+  .sermon-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .sermon-stat .lbl { font-size: 11.5px; font-weight: 700; color: var(--subtle); }
+  .sermon-stat .val { font-size: 0.98rem; font-weight: 700; color: var(--ink); margin-top: 3px; }
+  .point-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    background: var(--bg);
+    position: relative;
+  }
+  .point-num {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .point-title {
+    margin: 0 0 12px;
+    font-size: 1.24rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .cue-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 640px) { .cue-grid { grid-template-columns: 1fr; } }
+  .cue-box {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    padding: 13px 15px;
+    font-size: 0.94rem;
+  }
+  .cue-box strong { display: block; font-size: 12px; color: var(--accent); margin-bottom: 4px; }
+
+  /* Page 06 Workbook */
+  .wb-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 22px;
+  }
+  .progress-wrap { flex: 1; min-width: 220px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--sf-grad);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .wb-stage {
+    margin-bottom: 26px;
+  }
+  .wb-stage-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wb-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    background: var(--bg);
+    transition: border-color 0.16s ease;
+  }
+  .wb-item.done {
+    border-color: #93C5FD;
+    background: #FAFCFF;
+  }
+  .wb-q-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .wb-check {
+    width: 19px;
+    height: 19px;
+    margin-top: 3px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .wb-q-text {
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .wb-textarea {
+    width: 100%;
+    min-height: 82px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--bg);
+    resize: vertical;
+  }
+  .wb-textarea:focus {
+    outline: none;
+    border-color: var(--accent-mid);
+    box-shadow: 0 0 0 3px rgba(21, 128, 253, 0.12);
+  }
+
+  /* Toast & Modal (no alert/confirm) */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 2000;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2100;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: var(--radius);
+    max-width: 420px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+  }
+  .modal-card h3 { margin: 0 0 8px; color: var(--ink); }
+  .modal-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.94rem; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .btn-danger {
+    background: #DC2626;
+    color: #fff;
+    border-color: #DC2626;
+  }
+  .btn-danger:hover { background: #B91C1C; border-color: #B91C1C; color: #fff; }
+
+  /* Footer */
+  footer.studio-footer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 20px 44px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--subtle);
+  }
+  .lab-brand {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+
+  /* Print */
+  @media print {
+    .sf-hairline, .sf-ambient, header.studio-header, .map-toolbar, .filter-bar, .wb-header-bar button, .toast, .modal-backdrop {
+      display: none !important;
+    }
+    .page-panel { display: block !important; page-break-after: always; }
+    .comm-full { display: block !important; }
+    body { font-size: 12pt; }
+  }
+</style>
+</head>
+<body>
+<div class="sf-hairline"></div>
+<div class="sf-ambient"></div>
+
+<header class="studio-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand-title-wrap">
+        <span class="passage-badge">누가복음 1:34–38</span>
+        <h1 class="studio-title">성령의 덮으심과 여종의 순종</h1>
+        <span class="studio-sub">6페이지 통합 성경 연구·설교 스튜디오</span>
+      </div>
+      <div class="header-tools">
+        <button type="button" class="tool-btn" id="pulpitToggle" aria-pressed="false">강단 큰글씨</button>
+        <button type="button" class="tool-btn" id="printBtn">인쇄 / PDF</button>
+      </div>
+    </div>
+    <nav class="tab-nav" role="tablist" aria-label="성경 연구 6페이지">
+      <button type="button" class="tab-btn active" data-tab="p1" role="tab" aria-selected="true"><span class="tab-num">1</span>본문·배경·지리</button>
+      <button type="button" class="tab-btn" data-tab="p2" role="tab" aria-selected="false"><span class="tab-num">2</span>원어·번역·주석비교</button>
+      <button type="button" class="tab-btn" data-tab="p3" role="tab" aria-selected="false"><span class="tab-num">3</span>상세 종합주석</button>
+      <button type="button" class="tab-btn" data-tab="p4" role="tab" aria-selected="false"><span class="tab-num">4</span>핵심정리</button>
+      <button type="button" class="tab-btn" data-tab="p5" role="tab" aria-selected="false"><span class="tab-num">5</span>키워드 설교</button>
+      <button type="button" class="tab-btn" data-tab="p6" role="tab" aria-selected="false"><span class="tab-num">6</span>질문·워크북</button>
+    </nav>
+  </div>
+</header>
+
+<main class="studio-main">
+
+  <!-- ==================== PAGE 01 ==================== -->
+  <section id="p1" class="page-panel active" role="tabpanel">
+    <div class="page-hero">
+      <div class="page-kicker">PAGE 01 · TEXT, CONTEXT &amp; GEOGRAPHY</div>
+      <h1>본문·배경·지리 분석</h1>
+      <p class="lead">갈릴리 무명의 마을 나사렛에서 선포된 성육신의 신비와, 전능하신 하나님의 말씀(ῥῆμα) 앞에 자신을 내어드린 여종(δούλη) 마리아의 순종을 문맥·정경·지리·문화의 네 축으로 입체 분석합니다.</p>
+    </div>
+
+    <div class="scripture-box">
+      <div class="scripture-meta">
+        <span>누가복음 1장 34–38절 · 개역개정</span>
+        <span>문맥: 1:26–38 예수의 수태고지</span>
+      </div>
+      <p class="verse-quote">
+        <span class="vnum">34</span>마리아가 천사에게 말하되 나는 남자를 알지 못하니 어찌 이 일이 있으리이까
+        <span class="vnum">35</span>천사가 대답하여 이르되 성령이 네게 임하시고 지극히 높으신 이의 능력이 너를 덮으시리니 이러므로 나실 바 거룩한 이는 하나님의 아들이라 일컬어지리라
+        <span class="vnum">36</span>보라 네 친족 엘리사벳도 늙어서 아들을 배었느니라 본래 임신하지 못한다고 알려진 이가 이미 여섯 달이 되었나니
+        <span class="vnum">37</span>대저 하나님의 모든 말씀은 능하지 못하심이 없느니라
+        <span class="vnum">38</span>마리아가 이르되 주의 여종이오니 말씀대로 내게 이루어지이다 하매 천사가 떠나가니라
+      </p>
+    </div>
+
+    <!-- 1-1 -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">01</span><h2>본문 주제</h2></div>
+      <div class="card">
+        <h3>인간의 불가능을 성령의 창조 능력으로 돌파하시는 하나님과, 말씀에 전적으로 응답하는 여종의 믿음</h3>
+        <p>누가복음 1장 34–38절은 가브리엘 천사의 수태고지(1:26–38)가 신학적·실존적 절정에 도달하는 대목입니다. 31–33절에서 다윗 왕조의 영원한 메시아가 약속된 직후, 마리아는 인간 생물학의 한계("나는 남자를 알지 못하니")를 정직하게 묻습니다. 이에 천사는 성령의 임하심과 지극히 높으신 이의 능력이 성막을 덮던 영광의 구름처럼(출 40:35) 마리아를 덮으실 것임을 선언하며, 엘리사벳의 임신이라는 살아 있는 표적과 함께 "하나님의 모든 말씀(ῥῆμα)은 능하지 못하심이 없다"(37절)는 구속사의 대원칙을 선포합니다. 마리아는 자신을 "주의 여종(ἡ δούλη Κυρίου)"으로 규정하고 "말씀(ῥῆμα)대로 내게 이루어지이다"(38절)라고 응답함으로써, 새 창조와 성육신의 문이 열리는 첫 번째 제자의 원형을 보여 줍니다.</p>
+      </div>
+    </div>
+
+    <!-- 1-2 -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">02</span><h2>문맥 및 구조 분석 (교차대구·병행 구조)</h2></div>
+      <div class="card">
+        <p style="margin-bottom:14px;">누가복음 1:26–38은 구약의 탄생 고지 양식(창 16–18장, 삿 13장)과 소명 양식(출 3장, 삿 6장)이 결합된 3단계 대화 구조로 전개되며, 34–38절은 그 중심축인 <strong>질문–신적 해명–표적–전능 선언–순종</strong>의 교차대구(Chiasm)를 이룹니다.</p>
+        <div class="chiasm-list">
+          <div class="chiasm-row"><span class="chiasm-tag">A</span><div><strong>34절 · 마리아의 정직한 질문</strong> — "나는 남자를 알지 못하니 어찌 이 일이 있으리이까" (인간 조건의 한계 고백)</div></div>
+          <div class="chiasm-row lvl-1"><span class="chiasm-tag">B</span><div><strong>35절 · 성령의 임재와 신적 기원 선언</strong> — 성령의 임하심(ἐπελεύσεται) + 지극히 높으신 이의 능력 덮으심(ἐπισκιάσει) → 거룩한 이 · 하나님의 아들</div></div>
+          <div class="chiasm-row lvl-2"><span class="chiasm-tag">C</span><div><strong>36–37절 · 표적과 전능의 중심 명제</strong> — 불임의 친족 엘리사벳의 여섯 달 임신 + <em>"대저 하나님의 모든 말씀(πᾶν ῥῆμα)은 능하지 못하심이 없느니라"</em></div></div>
+          <div class="chiasm-row lvl-1"><span class="chiasm-tag">B'</span><div><strong>38a절 · 여종의 자기 봉헌</strong> — "보라, 나는 주의 여종(ἡ δούλη Κυρίου)이오니" (성령의 새 창조를 수용하는 순종의 그릇)</div></div>
+          <div class="chiasm-row"><span class="chiasm-tag">A'</span><div><strong>38b절 · 말씀대로의 순종과 천사의 떠남</strong> — "말씀(τὸ ῥῆμά σου)대로 내게 이루어지이다" (질문에서 확신과 순종으로 완결)</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1-3, 1-4, 1-5 -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">03–05</span><h2>장 · 성경책 · 정경(구속사) 속 위치와 의미</h2></div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>03. 누가복음 1장 내에서의 위치</h3>
+          <p>누가복음 1장은 <strong>사가랴의 수태고지(1:5–25)</strong>와 <strong>마리아의 수태고지(1:26–38)</strong>를 정교한 병행(synkrisis)으로 배치합니다. 예루살렘 성전의 노년 제사장 사가랴는 표적을 구하다 벙어리가 되었지만(1:18–20), 갈릴리 나사렛의 어린 처녀 마리아는 표적을 구하지 않았음에도 엘리사벳의 소식을 선물로 받고 즉각 순종합니다(1:36–38). 이어지는 엘리사벳 방문(1:39–45)에서 엘리사벳은 바로 이 38절의 믿음을 향해 "주께서 그에게 하신 말씀이 반드시 이루어지리라고 믿은 그 여자에게 복이 있도다"(1:45)라고 축복하며 마리아 찬가(1:46–55)로 이어집니다.</p>
+        </div>
+        <div class="card">
+          <h3>04. 누가복음·사도행전 전체에서의 위치</h3>
+          <p>누가–행전 전체를 관통하는 <strong>성령(Πνεῦμα Ἅγιον)과 능력(δύναμις)의 신학</strong>이 최초로 폭발하는 시발점입니다. 1:35의 "성령이 네게 임하시고(ἐπελεύσεται ἐπὶ σέ) ... 능력이 너를 덮으시리니"는 <strong>사도행전 1:8</strong>("오직 성령이 너희에게 임하시면[ἐπελθόντος] 너희가 권능[δύναμις]을 받고")과 언어적으로 정확히 수미쌍관을 이룹니다. 또한 마리아의 자기 호칭 <strong>여종(δούλη)</strong>은 신약에서 오직 누가복음 1:38, 1:48과 오순절 성령 강림을 선포하는 <strong>사도행전 2:18</strong>("내 남종과 여종들에게 내 영을 부어 주리니")에만 등장하여, 예수 성육신의 순종이 초대교회 제자도의 모델임을 드러냅니다.</p>
+        </div>
+        <div class="card">
+          <h3>05. 성경 전체(정경·구속사)에서의 위치</h3>
+          <p>창세기 3:15("여자의 후손")에서 시작된 원시복음이 역사 속에서 실재로 잉태되는 전환점입니다. 35절의 <strong>덮으시리니(ἐπισκιάσει)</strong>는 출애굽기 40:35(LXX)에서 여호와의 영광의 구름이 회막을 덮던 사건을 불러오며, 이제 예수 그리스도의 몸이 참된 성막이자 임마누엘의 처소임을 계시합니다. 동시에 37절("하나님의 모든 말씀은 능하지 못하심이 없느니라")은 창세기 18:14(LXX, "여호와께 능하지 못한 일이 있겠느냐")의 직접적 메아리로, 아브라함과 사라의 불임에서 이삭을 낳으신 언약의 하나님이 이제 죄 없는 새 아담(눅 3:38)을 창조하심으로써 구약의 모든 약속을 성취하심을 선포합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1-6 MAP -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">06</span><h2>본문의 지도 및 지형 분석 (위성·지형도 &amp; Google Earth 3D)</h2></div>
+      <div class="card">
+        <p style="margin-bottom:14px;">가브리엘의 방문은 예루살렘 성전산(해발 740m)이라는 유대 종교·권력의 중심지가 아니라, 북쪽 하부 갈릴리 분지의 소촌 <strong>나사렛(해발 약 333–350m)</strong>에서 일어났습니다. 수태고지 직후 마리아는 나사렛에서 남쪽 유대 산골(전승상 <strong>아인 카렘</strong>)까지 약 110–130km의 산악 여정(도보 3–4일)을 서둘러 이동합니다(1:39). 아래 지도에서 <strong>마우스 휠로 자유롭게 확대·축소</strong>하며 위성·지형도와 Google Earth 3D 지형을 탐색해 보십시오.</p>
+
+        <div class="map-toolbar">
+          <div class="map-btn-group" role="group" aria-label="지도 배경 전환">
+            <button type="button" class="pill-btn active" data-layer="sat">위성 + 지명</button>
+            <button type="button" class="pill-btn" data-layer="satOnly">순수 위성</button>
+            <button type="button" class="pill-btn" data-layer="topo">지형도 (등고선)</button>
+          </div>
+          <div class="map-btn-group">
+            <button type="button" class="pill-btn" id="fitAllBtn">전체 경로 보기</button>
+            <button type="button" class="pill-btn" id="expandMapBtn">지도 크게 보기</button>
+          </div>
+        </div>
+
+        <div class="map-shell">
+          <div id="geoMap"></div>
+          <div class="map-status-bar">
+            <span id="mapCoords">마우스를 지도 위로 옮기면 실시간 위도·경도가 표시됩니다 · 휠 줌 활성</span>
+            <span id="mapZoom">Zoom: 8.5</span>
+          </div>
+        </div>
+
+        <div class="place-cards" id="placeCards"></div>
+      </div>
+    </div>
+
+    <!-- 1-7 Cultural/Political/Situational -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">07</span><h2>문화적·정치적·상황적 분석</h2></div>
+      <div class="grid-3">
+        <div class="card-soft">
+          <h3>정치적 배경 · 헤롯 대왕 통치 말기</h3>
+          <p>누가복음 1:5의 "유대 왕 헤롯 때"(BC 37–4)는 로마의 분봉왕 헤롯 대왕의 통치 말기로, 중과세와 정치적 숙청, 메시아 대망이 극도에 달했던 시기였습니다. 나사렛에서 북서쪽으로 불과 6km 떨어진 <strong>세포리스(치포리)</strong>는 갈릴리 행정 중심지이자 헬라·로마 문화의 요충지였으며, 나사렛은 그 그늘에 가린 소박한 농촌·장인 마을(인구 200~400명 추정)이었습니다. 하나님은 로마 황제나 헤롯의 궁정이 아닌 변방의 작은 마을에서 영원한 왕의 탄생을 시작하셨습니다.</p>
+        </div>
+        <div class="card-soft">
+          <h3>문화·혼인 관습 · 정혼(에루신)의 법적 무게</h3>
+          <p>1세기 유대 사회에서 여성은 보통 12~14세경 정혼(히브리어 <em>에루신</em>, 헬라어 <em>므네스튜오</em>)을 맺고 약 1년간 친정에 머문 뒤 본 혼례(<em>니수인</em>)를 치렀습니다. 정혼 기간은 법적으로 이미 혼인에 준하는 구속력을 가져, 이 기간 중 약혼자가 아닌 임신이 드러나면 신명기 22:23–24에 따라 간음죄로 투석형에 처해지거나 평생 파혼·추방과 생계 박탈에 직면할 치명적 위기였습니다. 마리아의 38절 고백("말씀대로 내게 이루어지이다")은 단순한 감상이 아니라 목숨과 명예를 건 순종이었습니다.</p>
+        </div>
+        <div class="card-soft">
+          <h3>영적·상황적 배경 · '가난한 경건자들(아나윔)'</h3>
+          <p>구약 말라기 이후 약 400년간 공적 예언의 침묵이 이어지던 때, 이스라엘 변방에는 하나님의 위로를 기다리는 경건한 남은 자들(히브리어 <em>아나윔</em>)이 있었습니다. 사가랴·엘리사벳·마리아·요셉·시므온·안나가 그들입니다. 성전 권력의 중심에 있던 제사장 사가랴가 의심으로 침묵에 잠긴 반면, 사회적 지위도 발언권도 없던 갈릴리 어린 여인 마리아가 "주의 여종(δούλη)"으로 응답함으로써, 하나님 나라의 역전(1:52)이 이미 수태의 순간부터 시작되었음을 보여 줍니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 02 ==================== -->
+  <section id="p2" class="page-panel" role="tabpanel">
+    <div class="page-hero">
+      <div class="page-kicker">PAGE 02 · GREEK EXEGESIS, TRANSLATIONS &amp; COMMENTARIES</div>
+      <h1>원어·번역·주석 비교 분석</h1>
+      <p class="lead">Nestle 1904 헬라어 원문 구문 분석, 인터랙티브 원어 파싱표, 신약 핵심어 반복 빈도, 8개 번역본 대조, 그리고 Google Drive 주석 서고의 6대 핵심 주석(WBC·IVP·LAB·HOW·옥스퍼드·칼빈) 비교와 정제 전문을 한눈에 대조합니다.</p>
+    </div>
+
+    <!-- 2-1 Greek Text Analysis -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">01</span><h2>원문 분석 (Nestle 1904 헬라어 · 음역 · 핵심 구문)</h2></div>
+      <div class="card">
+        <div class="table-wrap" style="border:none;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:62px;">절</th>
+                <th>헬라어 원문 (Nestle 1904) &amp; 음역</th>
+                <th>핵심 구문·시제·신학 포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>34절</strong></td>
+                <td>
+                  <div class="greek-word">εἶπεν δὲ Μαριὰμ πρὸς τὸν ἄγγελον· Πῶς ἔσται τοῦτο, ἐπεὶ ἄνδρα οὐ γινώσκω;</div>
+                  <div style="font-size:0.84rem; color:var(--subtle); margin-top:4px;">에이펜 데 마리암 프로스 톤 앙겔론: 포스 에스타이 투토, 에페이 안드라 우 기노스코?</div>
+                </td>
+                <td><strong>현재 능동태 γινώσκω</strong>("알고 있지 않다"): 구약 히브리어 <em>야다(ידע)</em>의 셈어적 완곡어법으로 현재까지 남자와 성적 결합이 전혀 없는 동정녀 상태를 지시. 사가랴의 "무엇으로 알리요(κατὰ τί γνώσομαι, 1:18)"와 달리 <strong>방법(Πῶς)</strong>을 묻는 믿음의 질문.</td>
+              </tr>
+              <tr>
+                <td><strong>35절</strong></td>
+                <td>
+                  <div class="greek-word">Πνεῦμα Ἅγιον ἐπελεύσεται ἐπὶ σέ, καὶ δύναμις Ὑψίστου ἐπισκιάσει σοι· διὸ καὶ τὸ γεννώμενον ἅγιον κληθήσεται Υἱὸς Θεοῦ.</div>
+                  <div style="font-size:0.84rem; color:var(--subtle); margin-top:4px;">프뉴마 하기온 에펠류세타이 에피 세, 카이 뒤나미스 휩시스투 에피스키아세이 소이; 디오 카이 토 겐노메논 하기온 클레데세타이 휘오스 데우.</div>
+                </td>
+                <td><strong>관사 없는 Πνεῦμα Ἅγιον</strong>을 문두에 배치해 신적 기원을 극대화. 두 미래 동사 <strong>ἐπελεύσεται</strong>(임하시리라)와 <strong>ἐπισκιάσει</strong>(덮으시리라, LXX 출 40:35)가 동의적 평행을 이루며, <strong>τὸ γεννώμενον</strong>(현재 수동 분사, "태어날 아이")이 거룩한 하나님의 아들로 선포됨.</td>
+              </tr>
+              <tr>
+                <td><strong>36절</strong></td>
+                <td>
+                  <div class="greek-word">καὶ ἰδοὺ Ἐλισάβετ ἡ συγγενίς σου καὶ αὐτὴ συνείληφεν υἱὸν ἐν γήρει αὐτῆς, καὶ οὗτος μὴν ἕκτος ἐστὶν αὐτῇ τῇ καλουμένῃ στείρᾳ·</div>
+                  <div style="font-size:0.84rem; color:var(--subtle); margin-top:4px;">카이 이두 엘리사벳 헤 쉥게니스 수 카이 아우테 쉬네일레펜 휘온 엔 게레이 아우테스, 카이 후토스 멘 헥토스 에스틴 아우테 테 칼루메네 스테이라.</div>
+                </td>
+                <td><strong>완료 능동태 συνείληφεν</strong>("이미 임신하여 그 상태가 지속 중"): 노년의 불임(στείρα) 여인이 이미 여섯 달에 접어든 완료된 역사적 기적을 마리아가 구하지 않은 표적(ἰδού)으로 선물함.</td>
+              </tr>
+              <tr>
+                <td><strong>37절</strong></td>
+                <td>
+                  <div class="greek-word">ὅτι οὐκ ἀδυνατήσει παρὰ τοῦ Θεοῦ πᾶν ῥῆμα.</div>
+                  <div style="font-size:0.84rem; color:var(--subtle); margin-top:4px;">호티 우크 아뒤나테세이 파라 투 데우 판 레마.</div>
+                </td>
+                <td><strong>οὐκ ... πᾶν ῥῆμα</strong>는 히브리어 <em>로 콜 다바르(לא כל דבר)</em>를 직역한 셈어적 전체 부정("하나님으로부터 나오는 어떤 말씀/사건도 결코 무능하거나 실패하지 않는다"). LXX 창 18:14의 직접 반향.</td>
+              </tr>
+              <tr>
+                <td><strong>38절</strong></td>
+                <td>
+                  <div class="greek-word">εἶπεν δὲ Μαριάμ· Ἰδοὺ ἡ δούλη Κυρίου· γένοιτό μοι κατὰ τὸ ῥῆμά σου. καὶ ἀπῆλθεν ἀπ’ αὐτῆς ὁ ἄγγελος.</div>
+                  <div style="font-size:0.84rem; color:var(--subtle); margin-top:4px;">에이펜 데 마리암: 이두 헤 둘레 퀴리우; 게노이토 모이 카타 토 레마 수. 카이 아펠덴 아프 아우테스 호 앙겔로스.</div>
+                </td>
+                <td><strong>희구법(Optative) γένοιτό μοι</strong>("내게 이루어지기를 간절히 원합니다"): 신약에서 매우 드문 희구법으로 수동적 체념이 아닌 <strong>적극적 소망과 기쁨의 헌신</strong>을 표명. 37절의 ῥῆμα를 38절에서 τὸ ῥῆμά σου로 그대로 받아 응답함.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-2 Interactive Parsing Table -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">02</span><h2>인터랙티브 원어 파싱표</h2></div>
+      <div class="card">
+        <div class="filter-bar">
+          <span class="filter-label">절 필터:</span>
+          <button type="button" class="pill-btn active" data-pverse="all">전체 (18어)</button>
+          <button type="button" class="pill-btn" data-pverse="34">34절</button>
+          <button type="button" class="pill-btn" data-pverse="35">35절</button>
+          <button type="button" class="pill-btn" data-pverse="36">36절</button>
+          <button type="button" class="pill-btn" data-pverse="37">37절</button>
+          <button type="button" class="pill-btn" data-pverse="38">38절</button>
+        </div>
+        <div class="filter-bar">
+          <span class="filter-label">분류 필터:</span>
+          <button type="button" class="pill-btn active" data-pcat="all">모든 품사</button>
+          <button type="button" class="pill-btn" data-pcat="key">핵심 신학어</button>
+          <button type="button" class="pill-btn" data-pcat="verb">동사</button>
+          <button type="button" class="pill-btn" data-pcat="noun">명사·형용사</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>절</th>
+                <th>원문 / 원형</th>
+                <th>음역</th>
+                <th>문법 파싱</th>
+                <th>의미 및 주해 포인트</th>
+              </tr>
+            </thead>
+            <tbody id="parsingBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-3 Word Frequency -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">03</span><h2>핵심 원어 반복 횟수 및 신약 병행 본문</h2></div>
+      <div class="grid-3">
+        <div class="card-soft">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="greek-word">ἐπισκιάζω</span>
+            <span class="tag-chip key">신약 총 5회</span>
+          </div>
+          <div style="font-size:0.83rem; color:var(--subtle); margin:2px 0 8px;">에피스키아조 (G1982) · 덮다, 그늘을 드리우다</div>
+          <p style="font-size:0.9rem; margin:0;"><strong>출현 본문:</strong> 마 17:5 · 막 9:7 · <strong>눅 1:35</strong> · 눅 9:34(변화산 구름) · 행 5:15(베드로의 그림자). 구약 LXX 출 40:35 성막 영광 구름의 임재 용어를 그대로 계승하여 성육신의 신적 거룩성을 증언합니다.</p>
+        </div>
+        <div class="card-soft">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="greek-word">ἐπέρχομαι</span>
+            <span class="tag-chip key">신약 총 10회</span>
+          </div>
+          <div style="font-size:0.83rem; color:var(--subtle); margin:2px 0 8px;">에페르코마이 (G1904) · 위에 임하다</div>
+          <p style="font-size:0.9rem; margin:0;"><strong>누가–행전 7회 집중:</strong> <strong>눅 1:35</strong>, 11:22, 21:26, 21:35 · <strong>행 1:8</strong>, 8:24, 13:40, 14:19 (외 엡 2:7, 약 5:1). 성령과 결합된 용법은 오직 눅 1:35(메시아 잉태)과 행 1:8(교회 탄생) 두 곳뿐입니다.</p>
+        </div>
+        <div class="card-soft">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="greek-word">δύναμις</span>
+            <span class="tag-chip key">신약 총 120회</span>
+          </div>
+          <div style="font-size:0.83rem; color:var(--subtle); margin:2px 0 8px;">뒤나미스 (G1411) · 능력, 권능, 이적</div>
+          <p style="font-size:0.9rem; margin:0;"><strong>누가–행전 핵심축:</strong> 눅 1:17, <strong>1:35</strong>, 4:14(성령의 능력), 5:17, 24:49(위로부터의 능력) · 행 1:8. 하나님의 구원 역사를 실현하는 성령의 역동적 능력을 가리킵니다.</p>
+        </div>
+        <div class="card-soft">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="greek-word">ὕψιστος</span>
+            <span class="tag-chip key">신약 총 13회</span>
+          </div>
+          <div style="font-size:0.83rem; color:var(--subtle); margin:2px 0 8px;">휩시스토스 (G5310) · 지극히 높으신 이</div>
+          <p style="font-size:0.9rem; margin:0;"><strong>누가–행전 9회 집중:</strong> 눅 1:32, <strong>1:35</strong>, 1:76, 2:14, 6:35, 8:28, 19:38 · 행 7:48, 16:17 (외 마 21:9, 막 5:7, 11:10, 히 7:1). 구약 '엘 엘리온(지극히 높으신 하나님)'의 신약 계승어입니다.</p>
+        </div>
+        <div class="card-soft">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="greek-word">ἀδυνατέω</span>
+            <span class="tag-chip key">신약 총 2회</span>
+          </div>
+          <div style="font-size:0.83rem; color:var(--subtle); margin:2px 0 8px;">아뒤나테오 (G101) · 불가능하다</div>
+          <p style="font-size:0.9rem; margin:0;"><strong>신약 단 2회:</strong> <strong>눅 1:37</strong>("하나님의 모든 말씀은 능하지 못하심이 없느니라") · 마 17:20("너희가 못할 것이 없으리라"). LXX 창 18:14의 언약 성취 선언과 직결됩니다.</p>
+        </div>
+        <div class="card-soft">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="greek-word">δούλη · ῥῆμα</span>
+            <span class="tag-chip key">3회 · 65회+</span>
+          </div>
+          <div style="font-size:0.83rem; color:var(--subtle); margin:2px 0 8px;">둘레 (G1399) · 레마 (G4487)</div>
+          <p style="font-size:0.9rem; margin:0;"><strong>δούλη(여종)</strong>는 신약 3회 전부 누가–행전 전용(<strong>눅 1:38</strong>, 1:48, 행 2:18). <strong>ῥῆμα(선포된 말씀/사건)</strong>는 누가복음 19회 집중(1:37, 1:38, 2:15, 2:19, 2:29, 2:51, 5:5 등)되어 말씀과 순종의 고리를 이룹니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-4 Translations -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">04</span><h2>성경 8개 번역본 대조 (한국어 3종 · 영어 5종)</h2></div>
+      <div class="card">
+        <div class="filter-bar">
+          <span class="filter-label">번역 필터:</span>
+          <button type="button" class="pill-btn active" data-tfilter="all">전체 8개 번역본</button>
+          <button type="button" class="pill-btn" data-tfilter="ko">한국어 (개역개정·새번역·개역한글)</button>
+          <button type="button" class="pill-btn" data-tfilter="en">영어 (ESV·NIV·NRSVue·NASB·KJV)</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:125px;">번역본</th>
+                <th>누가복음 1장 34–38절 본문</th>
+                <th style="width:210px;">번역 특징</th>
+              </tr>
+            </thead>
+            <tbody id="transBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-5 Google Drive Commentaries -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">05</span><h2>Google Drive 주석 MD 6종 비교 분석 및 전문 펼치기</h2></div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="filter-bar" style="justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span class="filter-label">주석 필터:</span>
+            <button type="button" class="pill-btn active" data-cfilter="all">전체 6종</button>
+            <button type="button" class="pill-btn" data-cfilter="wbc">WBC 35A</button>
+            <button type="button" class="pill-btn" data-cfilter="ivp">IVP 신약</button>
+            <button type="button" class="pill-btn" data-cfilter="lab">LAB 주석</button>
+            <button type="button" class="pill-btn" data-cfilter="how">두란노 HOW</button>
+            <button type="button" class="pill-btn" data-cfilter="oxford">옥스퍼드 106</button>
+            <button type="button" class="pill-btn" data-cfilter="calvin">칼빈 공관복음</button>
+          </div>
+          <button type="button" class="tool-btn" id="toggleAllCommBtn">전체 전문 펼치기</button>
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">Google Drive 주석 폴더에서 직접 추출·정제한 6개 주석의 핵심 논점과 목회 적용을 비교합니다. 각 카드의 <strong>주석 전문 펼치기</strong> 버튼을 누르면 OCR 오자를 정제하고 <code>[원본 p.N]</code> 쪽수를 보존한 상세 발췌 전문을 읽을 수 있습니다.</p>
+      </div>
+      <div id="commContainer"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 03 ==================== -->
+  <section id="p3" class="page-panel" role="tabpanel">
+    <div class="page-hero">
+      <div class="page-kicker">PAGE 03 · COMPREHENSIVE EXEGESIS</div>
+      <h1>상세 종합주석</h1>
+      <p class="lead">6개 정통 주석(WBC·IVP·LAB·HOW·옥스퍼드·칼빈)과 헬라어 원문, 구약 70인역 배경을 통합하여 절별 심층 주해와 핵심 신학 쟁점, 목회적 결론을 정리합니다.</p>
+    </div>
+
+    <div class="exegesis-verse">
+      <div class="exegesis-verse-top">
+        <span class="v-badge">1장 34절</span>
+        <span class="exegesis-quote">"마리아가 천사에게 말하되 나는 남자를 알지 못하니 어찌 이 일이 있으리이까"</span>
+      </div>
+      <p><strong>1) 질문의 성격 — 불신이 아닌 경탄과 방법의 물음:</strong> 마리아의 질문("어찌 이 일이 있으리이까", <em>Πῶς ἔσται τοῦτο</em>)은 18절 사가랴의 질문("내가 이것을 어떻게 알리요", <em>Κατὰ τί γνώσομαι τοῦτο</em>)과 표면적으로 닮았으나 내적 태도는 정반대입니다. 사가랴는 약속의 확실성을 검증할 <strong>증거(표적)</strong>를 요구하며 불신앙으로 징계(벙어리)를 받았지만, 마리아는 약속 자체를 수용한 상태에서 자신의 현재 조건(<em>ἐπεὶ ἄνδρα οὐ γινώσκω</em>)과 약속 사이의 <strong>방법(How)</strong>을 정직하게 물었습니다. 칼빈은 이를 "연약한 믿음에서가 아니라 경탄과 겸손에서 나온 경건한 질문"으로 평가했고(칼빈 p.81), 엘리사벳의 축복(1:45, "믿은 여자에게 복이 있도다")이 이를 최종 확증합니다.</p>
+      <p><strong>2) "남자를 알지 못하니"의 정확한 의미:</strong> 현재 시제 <em>γινώσκω</em>는 창세기 4:1 등의 히브리어 <em>야다(ידע)</em>를 반영하는 성적 관계의 완곡어법입니다. 요셉과 정혼한 상태(1:27)였기에 가톨릭 전통 일부에서 주장하는 '평생 동정 서원설'은 유대 혼인 관습상 성립하기 어렵습니다(IVP p.202, 칼빈 p.80). 마리아는 천사의 선언("네가 잉태하여 아들을 낳으리니", 1:31)이 장래 혼인 이후의 자연 출산이 아니라 <strong>지금 곧 임할 초자연적 수태</strong>임을 영적으로 민감하게 감지했고(LAB p.61), 바로 그 질문이 35절의 기독론적 계시를 여는 문이 되었습니다.</p>
+    </div>
+
+    <div class="exegesis-verse">
+      <div class="exegesis-verse-top">
+        <span class="v-badge">1장 35절</span>
+        <span class="exegesis-quote">"천사가 대답하여 이르되 성령이 네게 임하시고 지극히 높으신 이의 능력이 너를 덮으시리니 이러므로 나실 바 거룩한 이는 하나님의 아들이라 일컬어지리라"</span>
+      </div>
+      <p><strong>1) 성령의 임하심과 성막 구름의 덮으심(ἐπισκιάσει):</strong> 누가는 관사 없는 <em>Πνεῦμα Ἅγιον</em>(성령)을 문장 맨 앞에 세워 이 사건이 철저히 하나님의 창조 사역임을 선언합니다(옥스퍼드 p.92). 이어지는 두 문장("성령이 네게 임하시고" // "지극히 높으신 이의 능력이 너를 덮으시리니")은 히브리 시의 동의적 평행법입니다. 핵심 동사 <strong>ἐπισκιάζω(덮으시리니)</strong>는 고대 이교 신화 속 신과 인간의 육체적 결합을 연상시키는 성적 완곡어법이 결코 아닙니다(WBC p.186, IVP p.202). 이 동사는 칠십인역 출애굽기 40:35에서 여호와의 영광의 구름이 회막을 덮어 임재하시던 장면을 불러오며, 신약 변화산(눅 9:34)의 영광 구름으로 이어집니다. 칼빈은 이 '덮으심'을 인간의 교만한 호기심을 가리고 오직 경외와 찬송으로 나아가게 하는 거룩한 신비의 구름으로 해석했습니다(칼빈 p.81).</p>
+      <p><strong>2) 새 창조와 참 하나님·참 인간 기독론:</strong> "이러므로(<em>διὸ καί</em>) 나실 바 거룩한 이는 하나님의 아들이라 일컬어지리라." 여기서 <strong>거룩한 이(ἅγιον)</strong>는 단순한 도덕적 순결을 넘어 하나님께 전적으로 구별되어 하나님의 본성을 공유하는 신적 거룩을 뜻합니다(IVP p.202). 예수님은 아담의 타락한 계보 속에서 자연적으로 태어나 나중에 '아들로 입양'된 분이 아니라, 성령의 새 창조를 통해 죄의 오염 없이 참 인간으로 오신 영원하신 하나님의 아들이십니다(LAB p.62–63, 칼빈 p.82). WBC는 이 구절이 기존 인류의 연장선이 아닌 하나님의 전적 주도권에 의한 유일무이한 새 창조 사역임을 강조합니다(WBC p.183).</p>
+    </div>
+
+    <div class="exegesis-verse">
+      <div class="exegesis-verse-top">
+        <span class="v-badge">1장 36–37절</span>
+        <span class="exegesis-quote">"보라 네 친족 엘리사벳도 늙어서 아들을 배었느니라 본래 임신하지 못한다고 알려진 이가 이미 여섯 달이 되었나니 대저 하나님의 모든 말씀은 능하지 못하심이 없느니라"</span>
+      </div>
+      <p><strong>1) 구하지 않았으나 주시는 은혜의 표적(36절):</strong> 마리아는 사가랴처럼 표적을 요구하지 않았지만, 하나님은 연약한 인간을 배려하시어 친족 엘리사벳의 기적이라는 살아 있는 증표를 주셨습니다(칼빈 p.83, LAB p.64). "본래 임신하지 못한다고 알려진 이(<em>τῇ καλουμένῃ στείρᾳ</em>)"는 의학적·상식적으로 생식 기능이 완전히 멈춘 상태를 뜻하며(옥스퍼드 p.94), 이미 <strong>여섯 달</strong>에 이르렀다는 완료 시제(<em>συνείληφεν</em>)는 태동이 뚜렷해 더는 숨길 수 없는 객관적 현실임을 보여 줍니다. 동시에 엘리사벳은 마리아가 고립과 오해 속에서 달려가 마음을 나눌 수 있는 신앙의 동역자(1:39–56)로 예비된 선물이었습니다.</p>
+      <p><strong>2) 말씀의 전능성(37절):</strong> 한글 개역개정의 "대저 하나님의 모든 말씀은 능하지 못하심이 없느니라"는 원문 <em>ὅτι οὐκ ἀδυνατήσει παρὰ τοῦ Θεοῦ πᾶν ῥῆμα</em>의 셈어적 결을 충실히 살린 번역입니다. 여기서 <strong>ῥῆμα(레마)</strong>는 추상적 이론이 아니라 '하나님의 입에서 선포되어 역사를 일으키는 구체적 말씀·사건'을 뜻합니다(NIV: "For no word from God will ever fail"). 칼빈이 날카롭게 지적했듯, 37절은 하나님의 뜻과 무관하게 '하나님이 무엇이든 다 하실 수 있다'는 추상적 전능론이 아니라, <strong>하나님이 친히 약속하신 말씀의 범위 안에서 그 어떤 자연적 한계도 그 성취를 막을 수 없다</strong>는 언약적 신실함의 선포입니다(칼빈 p.83–84).</p>
+    </div>
+
+    <div class="exegesis-verse">
+      <div class="exegesis-verse-top">
+        <span class="v-badge">1장 38절</span>
+        <span class="exegesis-quote">"마리아가 이르되 주의 여종이오니 말씀대로 내게 이루어지이다 하매 천사가 떠나가니라"</span>
+      </div>
+      <p><strong>1) "보라, 나는 주의 여종이오니(Ἰδοὺ ἡ δούλη Κυρίου)":</strong> 한글 번역에 생략된 감탄사 <strong>Ἰδού(보라)</strong>는 마리아가 주저함과 계산을 내려놓고 온 존재를 주님 앞에 내어놓는 결단의 순간을 생생하게 전합니다(옥스퍼드 p.95). <strong>δούλη(여종)</strong>는 주인의 뜻에 절대적으로 속한 종을 가리키며, 구약의 한나(삼상 1:11)와 아비가일(삼상 25:41)의 헌신적 고백을 잇습니다(WBC p.185). 정혼녀의 임신은 파혼, 사회적 수치, 심지어 돌에 맞아 죽을 위험까지 감수해야 하는 극한의 모험이었으나(LAB p.65), 마리아는 득실을 저울질하거나 타협하지 않고 자신의 정체성을 세상의 시선이 아닌 '주의 여종'으로 확정했습니다.</p>
+      <p><strong>2) 희구법 γένοιτό μοι와 겟세마네의 연결:</strong> "말씀대로 내게 이루어지이다"의 동사 <strong>γένοιτο</strong>는 소망을 담는 희구법(Optative)으로, "어쩔 수 없이 당하겠다"는 체념이 아니라 <strong>"하나님의 그 말씀이 나에게 그대로 실현되기를 간절히 사모합니다"</strong>라는 기쁨의 동의입니다(칼빈 p.85). 천사가 선포한 37절의 <em>ῥῆμα</em>(말씀)를 마리아가 38절에서 <em>κατὰ τὸ ῥῆμά σου</em>(당신의 말씀대로)로 정확히 받아 안을 때 천사는 임무를 마치고 떠납니다. 옥스퍼드 주석이 짚어낸 것처럼, 성육신의 첫 문턱에서 드린 마리아의 이 고백은 훗날 십자가를 앞두고 아들 예수님이 드리신 겟세마네의 기도("내 원대로 마시옵고 아버지의 원대로 되기를 원하나이다", 눅 22:42)와 영적 동일선상에 서 있습니다(옥스퍼드 p.105).</p>
+    </div>
+
+    <div class="card-soft">
+      <h3>목회적 결론 · 은혜가 먼저이고, 순종이 응답이다</h3>
+      <p>두란노 HOW 주석(허주 교수)이 강조하듯, 누가복음 1장의 진짜 주인공은 마리아의 영웅적 신앙 이전에 <strong>구원을 친히 계획하시고 은혜를 먼저 베푸시는 하나님 자신</strong>입니다(HOW p.112). 마리아가 위대했던 이유는 완벽해서가 아니라, 자신의 무능("남자를 알지 못하니")을 정직하게 인정하면서도 하나님의 말씀(<em>ῥῆμα</em>) 앞에서 자신을 비우고 "주의 여종"의 자리로 내려갔기 때문입니다. 오늘 교회와 성도에게 필요한 영성 역시 내 능력으로 하나님의 일을 증명하려는 조급함이 아니라, 성령의 덮으심을 신뢰하며 "말씀대로 내게 이루어지이다"라고 응답하는 담대하고 겸손한 순종입니다.</p>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 04 ==================== -->
+  <section id="p4" class="page-panel" role="tabpanel">
+    <div class="page-hero">
+      <div class="page-kicker">PAGE 04 · EXECUTIVE SYNTHESIS</div>
+      <h1>핵심정리</h1>
+      <p class="lead">누가복음 1:34–38의 신학·원어·구속사 메시지를 한 문장 명제, 4대 핵심 키워드, Soft Fusion 4단계 흐름도, 핵심 신학 대조표로 압축합니다.</p>
+    </div>
+
+    <div class="proposition-banner">
+      <div class="page-kicker" style="margin-bottom:4px;">ONE-SENTENCE CORE PROPOSITION</div>
+      <p class="proposition-text">인간의 불가능한 자리 위에 성령의 창조 능력과 지극히 높으신 이의 임재가 덮으실 때, 실패하지 않는 하나님의 말씀(ῥῆμα)은 "주의 여종"으로 자신을 내어드리는 순종을 통해 새 창조의 역사가 된다.</p>
+    </div>
+
+    <!-- 4 Key Words -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">01</span><h2>4대 핵심 키워드</h2></div>
+      <div class="grid-4">
+        <div class="kw-card">
+          <div class="kw-greek">Πῶς ἔσται;</div>
+          <h3>01. 정직한 물음 (34절)</h3>
+          <p>불신의 거부가 아니라 자신의 한계("남자를 알지 못하니")를 인정하고 하나님의 방법을 묻는 경건한 경탄.</p>
+        </div>
+        <div class="kw-card">
+          <div class="kw-greek">ἐπισκιάσει</div>
+          <h3>02. 성막의 덮으심 (35절)</h3>
+          <p>출 40:35 여호와의 영광 구름처럼 지극히 높으신 이의 능력이 임하여 죄 없는 하나님의 아들을 새 창조하심.</p>
+        </div>
+        <div class="kw-card">
+          <div class="kw-greek">πᾶν ῥῆμα</div>
+          <h3>03. 실패 없는 말씀 (37절)</h3>
+          <p>창 18:14의 언약적 전능성. 하나님이 친히 선포하신 말씀 안에는 이미 성취의 능력이 내포되어 있음.</p>
+        </div>
+        <div class="kw-card">
+          <div class="kw-greek">ἡ δούλη Κυρίου</div>
+          <h3>04. 여종의 순종 (38절)</h3>
+          <p>수치와 위험을 감수하고 "말씀대로 이루어지이다(γένοιτό μοι)"로 응답한 새 언약 첫 번째 제자의 원형.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soft Fusion 4-Step SVG Flow -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">02</span><h2>구원·순종 4단계 흐름도 (Soft Fusion Diagram)</h2></div>
+      <div class="card">
+        <svg viewBox="0 0 960 220" style="width:100%; height:auto; display:block;" role="img" aria-label="누가복음 1장 34-38절 구원과 순종 4단계 흐름도">
+          <defs>
+            <linearGradient id="sfFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#EA48E1"/>
+              <stop offset="22%" stop-color="#FA8AF9"/>
+              <stop offset="50%" stop-color="#A8AEFE"/>
+              <stop offset="75%" stop-color="#1580FD"/>
+              <stop offset="100%" stop-color="#154FDF"/>
+            </linearGradient>
+          </defs>
+          <!-- Connecting Gradient Bar (rect instead of line for safe rendering) -->
+          <rect x="90" y="52" width="780" height="4" rx="2" fill="url(#sfFlowGrad)"/>
+
+          <!-- Step 1 -->
+          <g transform="translate(20, 18)">
+            <rect x="0" y="0" width="210" height="182" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+            <rect x="0" y="0" width="210" height="4" rx="2" fill="#EA48E1"/>
+            <circle cx="32" cy="34" r="14" fill="#FDF2F8" stroke="#EA48E1" stroke-width="1.5"/>
+            <text x="32" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#BE185D">01</text>
+            <text x="56" y="39" font-size="13" font-weight="700" fill="#64748B">1:34 · 인간의 한계</text>
+            <text x="18" y="76" font-size="16" font-weight="800" fill="#111827">정직한 질문</text>
+            <text x="18" y="102" font-size="12.5" fill="#475569">"남자를 알지 못하니</text>
+            <text x="18" y="121" font-size="12.5" fill="#475569">어찌 이 일이 있으리이까"</text>
+            <text x="18" y="154" font-size="11.5" font-weight="700" fill="#BE185D">Πῶς ἔσται τοῦτο;</text>
+          </g>
+
+          <!-- Step 2 -->
+          <g transform="translate(256, 18)">
+            <rect x="0" y="0" width="210" height="182" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+            <rect x="0" y="0" width="210" height="4" rx="2" fill="#A8AEFE"/>
+            <circle cx="32" cy="34" r="14" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.5"/>
+            <text x="32" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#4338CA">02</text>
+            <text x="56" y="39" font-size="13" font-weight="700" fill="#64748B">1:35 · 신적 개입</text>
+            <text x="18" y="76" font-size="16" font-weight="800" fill="#111827">성령의 덮으심</text>
+            <text x="18" y="102" font-size="12.5" fill="#475569">성령의 임하심과</text>
+            <text x="18" y="121" font-size="12.5" fill="#475569">지극히 높으신 이의 능력</text>
+            <text x="18" y="154" font-size="11.5" font-weight="700" fill="#4338CA">δύναμις · ἐπισκιάσει</text>
+          </g>
+
+          <!-- Step 3 -->
+          <g transform="translate(492, 18)">
+            <rect x="0" y="0" width="210" height="182" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+            <rect x="0" y="0" width="210" height="4" rx="2" fill="#1580FD"/>
+            <circle cx="32" cy="34" r="14" fill="#EFF6FF" stroke="#1580FD" stroke-width="1.5"/>
+            <text x="32" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">03</text>
+            <text x="56" y="39" font-size="13" font-weight="700" fill="#64748B">1:36–37 · 표적과 확신</text>
+            <text x="18" y="76" font-size="16" font-weight="800" fill="#111827">말씀의 전능성</text>
+            <text x="18" y="102" font-size="12.5" fill="#475569">엘리사벳 여섯 달 표적 +</text>
+            <text x="18" y="121" font-size="12.5" fill="#475569">실패 없는 하나님의 말씀</text>
+            <text x="18" y="154" font-size="11.5" font-weight="700" fill="#1D4ED8">οὐκ ἀδυνατήσει πᾶν ῥῆμα</text>
+          </g>
+
+          <!-- Step 4 -->
+          <g transform="translate(728, 18)">
+            <rect x="0" y="0" width="210" height="182" rx="14" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.8"/>
+            <rect x="0" y="0" width="210" height="4" rx="2" fill="#154FDF"/>
+            <circle cx="32" cy="34" r="14" fill="#154FDF"/>
+            <text x="32" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">04</text>
+            <text x="56" y="39" font-size="13" font-weight="700" fill="#154FDF">1:38 · 제자의 응답</text>
+            <text x="18" y="76" font-size="16" font-weight="800" fill="#111827">여종의 순종</text>
+            <text x="18" y="102" font-size="12.5" fill="#334155">"주의 여종이오니</text>
+            <text x="18" y="121" font-size="12.5" fill="#334155">말씀대로 이루어지이다"</text>
+            <text x="18" y="154" font-size="11.5" font-weight="700" fill="#154FDF">γένοιτό μοι κατὰ τὸ ῥῆμά σου</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Theological Comparison Table -->
+    <div class="section-block">
+      <div class="section-head"><span class="sec-num">03</span><h2>핵심 신학 대조표 (사가랴 vs 마리아 · 성막 vs 성육신)</h2></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>사가랴 (누가복음 1:5–25)</th>
+              <th>마리아 (누가복음 1:26–38)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>장소와 신분</strong></td>
+              <td>예루살렘 성전 지성소 앞 · 노년 아비야 반열 제사장</td>
+              <td>갈릴리 소촌 나사렛 · 10대 정혼 처녀 (무명의 여인)</td>
+            </tr>
+            <tr>
+              <td><strong>인간적 한계</strong></td>
+              <td>노령과 엘리사벳의 오랜 불임 (<em>στεῖρα</em>)</td>
+              <td>남자를 알지 못하는 처녀 (<em>ἄνδρα οὐ γινώσκω</em>)</td>
+            </tr>
+            <tr>
+              <td><strong>질문의 본질</strong></td>
+              <td>"내가 이것을 무엇으로 알리요?" (증거·표적 요구, 불신)</td>
+              <td>"어찌 이 일이 있으리이까?" (방법을 묻는 경탄과 수용)</td>
+            </tr>
+            <tr>
+              <td><strong>천사의 반응</strong></td>
+              <td>징계의 표적: 아이가 날 때까지 벙어리가 됨 (1:20)</td>
+              <td>은혜의 표적: 친족 엘리사벳의 6개월 임신 소식 선물 (1:36)</td>
+            </tr>
+            <tr>
+              <td><strong>태어날 아기의 정체</strong></td>
+              <td>지극히 높으신 이의 선지자 · 주의 길을 예비하는 자 (1:76)</td>
+              <td>성령으로 잉태된 거룩한 이 · 지극히 높으신 이의 아들(메시아)</td>
+            </tr>
+            <tr>
+              <td><strong>구속사적 반향</strong></td>
+              <td>구약 불임 여인(사라·한나)의 출생 전통 계승</td>
+              <td>출 40:35 성막 구름(<em>ἐπισκιάζω</em>) + 새 창조 + 행 1:8 오순절 예비</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 05 ==================== -->
+  <section id="p5" class="page-panel" role="tabpanel">
+    <div class="page-hero">
+      <div class="page-kicker">PAGE 05 · PULPIT KEYWORD SERMON CUESHEET</div>
+      <h1>강단용 키워드 설교 큐시트</h1>
+      <p class="lead">강단에서 한눈에 시선이 잡히도록 설계된 3대지 설교 큐시트입니다. 상단의 <strong>강단 큰글씨</strong> 버튼을 켜면 강대상 태블릿·노트북 가독성이 극대화됩니다.</p>
+    </div>
+
+    <div class="sermon-meta-grid">
+      <div class="sermon-stat"><div class="lbl">설교 제목</div><div class="val">불가능을 덮으시는 성령, 말씀에 응답하는 여종</div></div>
+      <div class="sermon-stat"><div class="lbl">본문</div><div class="val">누가복음 1장 34–38절</div></div>
+      <div class="sermon-stat"><div class="lbl">핵심 키워드</div><div class="val">질문(Πῶς) · 덮으심(ἐπισκιάσει) · 여종(δούλη)</div></div>
+      <div class="sermon-stat"><div class="lbl">예상 설교 시간</div><div class="val">30–35분 (서론 5 · 본론 22 · 결론 5)</div></div>
+    </div>
+
+    <div class="card-soft" style="margin-bottom:20px;">
+      <h3>서론 훅 · 계산기가 멈추는 자리에서 시작되는 복음</h3>
+      <p>우리는 인생의 중요한 선택 앞에서 늘 계산기를 두드립니다. "내 능력으로 가능한가? 안전장치는 있는가? 손해 보지 않을까?" 그런데 성경의 가장 위대한 사건인 성육신은, 인간의 계산기가 완전히 멈추는 자리에서 시작되었습니다. 예루살렘 성전의 화려한 향단 앞이 아니라 갈릴리 무명의 마을 나사렛, 아무 힘도 없던 어린 처녀 마리아에게 천사 가브리엘이 찾아옵니다. 오늘 본문은 내 현실의 '불가능' 앞에서 하나님의 '가능'이 어떻게 역사하는지를 세 개의 키워드로 보여 줍니다.</p>
+    </div>
+
+    <!-- Point 1 -->
+    <div class="point-card">
+      <span class="point-num">대지 01 · 34절</span>
+      <h2 class="point-title">불신이 아니라 정직한 질문으로 나아가라 — "어찌 이 일이 있으리이까"</h2>
+      <p><strong>핵심 선언:</strong> 하나님은 우리의 무지나 질문을 꾸짖지 않으십니다. 하나님을 막는 것은 '이해하지 못함'이 아니라 '내 상식 안에 하나님을 가두는 불신'입니다.</p>
+      <div class="cue-grid">
+        <div class="cue-box">
+          <strong>원어 포인트</strong>
+          사가랴는 <em>κατὰ τί(무엇으로 알리요)</em>라며 증명서를 요구했지만, 마리아는 <em>Πῶς(어떻게)</em>라며 방법을 물었습니다. "남자를 알지 못한다(<em>οὐ γινώσκω</em>)"는 고백은 자신의 무능을 정직하게 하나님 앞에 올려놓는 겸손입니다.
+        </div>
+        <div class="cue-box">
+          <strong>목회 적용 &amp; 전환 질문</strong>
+          기도의 자리에서 체면 차리며 억지 "아멘"만 반복하지 마십시오. 이해되지 않는 현실과 한계를 그대로 주님께 물으십시오. <em>"지금 내 삶에서 '어찌 이 일이 있으리이까'라고 정직하게 물어야 할 불가능의 벽은 무엇입니까?"</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- Point 2 -->
+    <div class="point-card">
+      <span class="point-num">대지 02 · 35–37절</span>
+      <h2 class="point-title">내 조건이 아니라 성령의 덮으심과 말씀의 능력을 신뢰하라</h2>
+      <p><strong>핵심 선언:</strong> 구원은 인간의 가능성에서 나오지 않습니다. 성막을 덮었던 하나님의 영광이 마리아를 덮었듯, 하나님의 모든 말씀(<em>ῥῆμα</em>)은 스스로를 성취할 능력을 품고 있습니다.</p>
+      <div class="cue-grid">
+        <div class="cue-box">
+          <strong>원어 포인트</strong>
+          <strong>ἐπισκιάσει(덮으시리니)</strong>는 출 40:35 성막에 임한 영광의 구름입니다. 하나님은 마리아의 연약함을 아시기에 구하지도 않은 엘리사벳(6개월)의 표적을 주시고, <strong>οὐκ ἀδυνατήσει πᾶν ῥῆμα</strong>("하나님의 어떤 말씀도 실패하지 않는다")라고 못 박으십니다.
+        </div>
+        <div class="cue-box">
+          <strong>목회 적용 &amp; 전환 질문</strong>
+          35절의 "성령이 네게 임하시고(<em>ἐπελεύσεται</em>)"는 사도행전 1:8의 오순절 약속과 똑같은 단어입니다. 예수님을 잉태케 하신 그 성령이 오늘 우리와 교회 위에도 임하십니다. <em>"나는 내 자원과 경력을 의지합니까, 아니면 성령의 덮으심을 구합니까?"</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- Point 3 -->
+    <div class="point-card">
+      <span class="point-num">대지 03 · 38절</span>
+      <h2 class="point-title">'주의 여종'의 자리에서 "말씀대로 이루어지이다"로 응답하라</h2>
+      <p><strong>핵심 선언:</strong> 참된 믿음은 안전이 보장된 뒤의 서명이 아니라, 위험과 오해를 감수하고서라도 주님의 말씀에 내 인생의 백지위임장을 드리는 것입니다.</p>
+      <div class="cue-grid">
+        <div class="cue-box">
+          <strong>원어 포인트</strong>
+          <strong>Ἰδοὺ ἡ δούλη Κυρίου</strong>("보십시오, 주의 여종입니다") + 희구법 <strong>γένοιτό μοι</strong>("말씀대로 이루어지기를 간절히 원합니다"). 정혼녀의 임신은 파혼과 돌팔매의 위험이었지만, 마리아는 체념이 아니라 기쁨의 소망으로 <em>레마</em>를 받아들였습니다.
+        </div>
+        <div class="cue-box">
+          <strong>목회 적용 &amp; 겟세마네 연결</strong>
+          마리아의 38절 고백은 훗날 예수님의 겟세마네 기도("아버지의 원대로 되기를 원하나이다", 눅 22:42)로 이어졌습니다. 주님의 뜻에 내 계획을 내려놓을 때, 비로소 내 삶이 그리스도를 세상에 드러내는 거룩한 통로가 됩니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="scripture-box" style="margin-top:20px; margin-bottom:0;">
+      <div class="scripture-meta"><span>결론 및 강단 결단 기도문</span><span>회중 합심 기도</span></div>
+      <p class="verse-quote" style="font-size:1.02rem;">
+        "지극히 높으신 하나님 아버지, 우리의 계산과 경험이 멈추는 불가능의 자리에서도 여전히 일하시는 주님을 찬양합니다. 사가랴처럼 내 상식의 잣대로 말씀을 재단하던 불신을 용서하시고, 나사렛의 어린 여인 마리아처럼 성령의 덮으심과 실패 없는 하나님의 말씀(레마)을 신뢰하게 하옵소서. 세상의 시선과 손해보다 주님의 뜻을 앞세워 '보소서, 주의 종이오니 말씀대로 내게 이루어지이다'라고 고백하며 살아가는 순종의 제자 되게 하옵소서. 성령으로 잉태되어 우리의 구주가 되신 예수 그리스도의 이름으로 기도합니다. 아멘."
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 06 ==================== -->
+  <section id="p6" class="page-panel" role="tabpanel">
+    <div class="page-hero">
+      <div class="page-kicker">PAGE 06 · INTERACTIVE WORKBOOK</div>
+      <h1>주요 질문 및 인터랙티브 워크북</h1>
+      <p class="lead">관찰·해석·묵상·적용 4단계 12개 질문으로 개인 묵상과 소그룹 나눔을 완성하세요. 모든 기록은 브라우저에 자동 저장되며, 한 번에 클립보드로 복사할 수 있습니다.</p>
+    </div>
+
+    <div class="wb-header-bar">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>워크북 완료 진행률</span>
+          <span id="wbProgressText">0 / 12 완료 (0%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="wbProgressFill"></div></div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="tool-btn" id="copyWbBtn">전체 답변 복사</button>
+        <button type="button" class="tool-btn" id="resetWbBtn">워크북 초기화</button>
+      </div>
+    </div>
+
+    <div id="wbContainer"></div>
+  </section>
+
+</main>
+
+<footer class="studio-footer">
+  <span class="lab-brand">목회 AI 연구소 · MINISTRY AI LAB</span>
+  <span>누가복음 1:34–38 통합 연구·설교 스튜디오 · Soft Fusion v2.0</span>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- In-page Reset Confirm Modal -->
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+  <div class="modal-card">
+    <h3 id="resetModalTitle">워크북 내용을 초기화할까요?</h3>
+    <p>작성하신 12개 질문의 답변과 완료 체크가 모두 지워집니다. 이 작업은 되돌릴 수 없습니다.</p>
+    <div class="modal-actions">
+      <button type="button" class="tool-btn" id="cancelResetBtn">취소</button>
+      <button type="button" class="tool-btn btn-danger" id="confirmResetBtn">초기화 실행</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==================== SAFE STORAGE & TOAST ==================== */
+  function safeGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (e) { /* sandbox fallback */ }
+  }
+  function safeRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { el.classList.remove('show'); }, 2400);
+  }
+
+  /* ==================== TABS & SHORTCUTS ==================== */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.page-panel'));
+  var geoMap = null;
+
+  function activateTab(tabId) {
+    tabBtns.forEach(function(btn) {
+      var isAct = btn.getAttribute('data-tab') === tabId;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+    panels.forEach(function(p) {
+      p.classList.toggle('active', p.id === tabId);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (tabId === 'p1' && geoMap) {
+      setTimeout(function() { geoMap.invalidateSize(); }, 120);
+    }
+  }
+
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      activateTab(btn.getAttribute('data-tab'));
+    });
+  });
+
+  document.addEventListener('keydown', function(e) {
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'textarea' || tag === 'input' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var num = parseInt(e.key, 10);
+    if (num >= 1 && num <= 6) {
+      activateTab('p' + num);
+    }
+  });
+
+  /* ==================== PULPIT MODE & PRINT ==================== */
+  var pulpitBtn = document.getElementById('pulpitToggle');
+  if (safeGet('luke134_pulpit') === '1') {
+    document.body.classList.add('pulpit-mode');
+    pulpitBtn.classList.add('active');
+    pulpitBtn.setAttribute('aria-pressed', 'true');
+  }
+  pulpitBtn.addEventListener('click', function() {
+    var on = document.body.classList.toggle('pulpit-mode');
+    pulpitBtn.classList.toggle('active', on);
+    pulpitBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    safeSet('luke134_pulpit', on ? '1' : '0');
+    showToast(on ? '강단 큰글씨 모드가 켜졌습니다.' : '기본 글씨 크기로 돌아갔습니다.');
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function() {
+    window.print();
+  });
+
+  /* ==================== PAGE 01: LEAFLET MAP & GOOGLE EARTH 3D ==================== */
+  var places = [
+    {
+      id: 'nazareth',
+      name: '나사렛 (수태고지 교회)',
+      lat: 32.7022, lng: 35.2978, zoom: 14.5,
+      alt: 340, dist: 1200,
+      role: '본문 배경 · 가브리엘 수태고지 현장',
+      desc: '하부 갈릴리 분지(해발 약 333–350m). 구약에 한 번도 언급되지 않은 무명의 소촌에서 성육신이 선포됨.'
+    },
+    {
+      id: 'sepphoris',
+      name: '세포리스 (치포리)',
+      lat: 32.7493, lng: 35.2806, zoom: 14,
+      alt: 280, dist: 1500,
+      role: '갈릴리 행정 수도 · 나사렛 북서 6km',
+      desc: '헤롯 안티파스가 재건한 헬라·로마 행정 도시. 나사렛은 대도시 바로 곁의 소박한 변방 마을이었음.'
+    },
+    {
+      id: 'jerusalem',
+      name: '예루살렘 성전산',
+      lat: 31.7781, lng: 35.2358, zoom: 15,
+      alt: 740, dist: 1400,
+      role: '대조축 · 사가랴 수태고지 (1:8–22)',
+      desc: '해발 740m 유대 신앙의 심장부. 성전의 제사장 사가랴와 나사렛의 처녀 마리아가 선명히 대조됨.'
+    },
+    {
+      id: 'ainkarem',
+      name: '유대 산골 (아인 카렘)',
+      lat: 31.7681, lng: 35.1622, zoom: 14.5,
+      alt: 650, dist: 1500,
+      role: '표적의 현장 · 엘리사벳의 집 (1:36, 39)',
+      desc: '예루살렘 서쪽 약 7km 유대 산지. 수태고지 직후 마리아가 나사렛에서 약 110–130km를 달려간 방문지.'
+    },
+    {
+      id: 'bethlehem',
+      name: '베들레헴',
+      lat: 31.7049, lng: 35.2038, zoom: 14,
+      alt: 775, dist: 1500,
+      role: '성취의 현장 · 다윗의 동네 (눅 2:4–7)',
+      desc: '해발 775m 유대 고지대. 1:32–33 다윗 왕위 언약과 1:35 성령 잉태의 약속이 실제 탄생으로 이어지는 곳.'
+    }
+  ];
+
+  function initGeoMap() {
+    if (typeof L === 'undefined') return;
+    geoMap = L.map('geoMap', {
+      center: [32.24, 35.25],
+      zoom: 8.5,
+      scrollWheelZoom: true,
+      wheelPxPerZoomLevel: 60,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5,
+      minZoom: 3,
+      maxZoom: 18
+    });
+
+    var satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 18,
+      attribution: 'Tiles &copy; Esri World Imagery'
+    });
+    var labelLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 18
+    });
+    var topoLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 18,
+      attribution: 'Tiles &copy; Esri World Topo Map'
+    });
+
+    satLayer.addTo(geoMap);
+    labelLayer.addTo(geoMap);
+    L.control.scale({ metric: true, imperial: false }).addTo(geoMap);
+
+    var bounds = [];
+    places.forEach(function(pl, idx) {
+      bounds.push([pl.lat, pl.lng]);
+      var earthUrl = 'https://earth.google.com/web/@' + pl.lat + ',' + pl.lng + ',' + pl.alt + 'a,' + pl.dist + 'd,35y,0h,55t,0r';
+      var marker = L.circleMarker([pl.lat, pl.lng], {
+        radius: idx === 0 ? 9 : 7,
+        fillColor: idx === 0 ? '#EA48E1' : '#154FDF',
+        color: '#FFFFFF',
+        weight: 2.5,
+        fillOpacity: 0.95
+      }).addTo(geoMap);
+      marker.bindPopup(
+        '<div style="font-family:Noto Sans KR,sans-serif; min-width:200px;">' +
+        '<strong style="font-size:14px; color:#111827;">' + pl.name + '</strong>' +
+        '<div style="font-size:12px; color:#154FDF; font-weight:600; margin:2px 0 6px;">' + pl.role + '</div>' +
+        '<div style="font-size:12.5px; color:#334155; line-height:1.5; margin-bottom:8px;">' + pl.desc + '</div>' +
+        '<a href="' + earthUrl + '" target="_blank" rel="noopener noreferrer" style="font-size:12px; font-weight:700; color:#154FDF; text-decoration:none;">Google Earth 3D로 열기 &rarr;</a>' +
+        '</div>'
+      );
+      pl._marker = marker;
+    });
+
+    // Journey polyline: Nazareth -> Ain Karem
+    L.polyline([
+      [32.7022, 35.2978],
+      [32.45, 35.28],
+      [32.22, 35.26],
+      [31.95, 35.22],
+      [31.7681, 35.1622]
+    ], {
+      color: '#FA8AF9',
+      weight: 3,
+      dashArray: '7, 7',
+      opacity: 0.9
+    }).addTo(geoMap).bindTooltip('마리아의 유대 산골 방문 경로 (눅 1:39, 약 110–130km)', { sticky: true });
+
+    geoMap.fitBounds(bounds, { padding: [36, 36] });
+
+    var coordsEl = document.getElementById('mapCoords');
+    var zoomEl = document.getElementById('mapZoom');
+    geoMap.on('mousemove', function(e) {
+      coordsEl.textContent = '위도 ' + e.latlng.lat.toFixed(4) + '° N · 경도 ' + e.latlng.lng.toFixed(4) + '° E · 휠 줌으로 지형 탐색';
+    });
+    geoMap.on('zoomend', function() {
+      zoomEl.textContent = 'Zoom: ' + geoMap.getZoom().toFixed(2);
+    });
+
+    // Layer switcher
+    var layerBtns = document.querySelectorAll('[data-layer]');
+    layerBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var mode = btn.getAttribute('data-layer');
+        layerBtns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+        geoMap.removeLayer(satLayer);
+        geoMap.removeLayer(labelLayer);
+        geoMap.removeLayer(topoLayer);
+        if (mode === 'sat') { satLayer.addTo(geoMap); labelLayer.addTo(geoMap); }
+        else if (mode === 'satOnly') { satLayer.addTo(geoMap); }
+        else { topoLayer.addTo(geoMap); }
+      });
+    });
+
+    document.getElementById('fitAllBtn').addEventListener('click', function() {
+      geoMap.fitBounds(bounds, { padding: [36, 36] });
+    });
+
+    var expandBtn = document.getElementById('expandMapBtn');
+    var mapDiv = document.getElementById('geoMap');
+    expandBtn.addEventListener('click', function() {
+      var exp = mapDiv.classList.toggle('expanded');
+      expandBtn.textContent = exp ? '지도 기본 크기로' : '지도 크게 보기';
+      expandBtn.classList.toggle('active', exp);
+      setTimeout(function() { geoMap.invalidateSize(); }, 280);
+    });
+
+    // Render place cards
+    var pc = document.getElementById('placeCards');
+    places.forEach(function(pl) {
+      var earthUrl = 'https://earth.google.com/web/@' + pl.lat + ',' + pl.lng + ',' + pl.alt + 'a,' + pl.dist + 'd,35y,0h,55t,0r';
+      var div = document.createElement('div');
+      div.className = 'place-card';
+      div.innerHTML =
+        '<div><h4>' + pl.name + '</h4><p style="color:#154FDF;font-weight:600;margin:3px 0 5px;">' + pl.role + '</p><p>' + pl.desc + '</p></div>' +
+        '<div class="place-actions">' +
+        '<button type="button" class="mini-link fly-btn" data-pid="' + pl.id + '">지도 이동</button>' +
+        '<a class="mini-link" href="' + earthUrl + '" target="_blank" rel="noopener noreferrer">Google Earth 3D</a>' +
+        '</div>';
+      pc.appendChild(div);
+    });
+
+    pc.addEventListener('click', function(e) {
+      var btn = e.target.closest('.fly-btn');
+      if (!btn) return;
+      var pid = btn.getAttribute('data-pid');
+      var target = places.find(function(x) { return x.id === pid; });
+      if (target && geoMap) {
+        geoMap.flyTo([target.lat, target.lng], target.zoom, { duration: 1.1 });
+        setTimeout(function() { target._marker.openPopup(); }, 1150);
+      }
+    });
+  }
+
+  /* ==================== PAGE 02: PARSING TABLE ==================== */
+  var parsingData = [
+    { v:'34', word:'Πῶς', lemma:'πῶς', trans:'포스', pos:'의문부사', cat:'other', key:false, mean:'어떻게 — 표적이 아닌 방법을 묻는 경건한 의문(사가랴의 κατὰ τί와 대조).' },
+    { v:'34', word:'ἔσται', lemma:'εἰμί', trans:'에스타이', pos:'동사 · 미래 디포넌트 직설법 3단', cat:'verb', key:false, mean:'있으리이까 / 이루어지겠습니까 — 약속의 미래 실현 방식에 대한 질문.' },
+    { v:'34', word:'ἄνδρα', lemma:'ἀνήρ', trans:'안드라', pos:'명사 · 남성 대격 단수', cat:'noun', key:false, mean:'남자 / 남편 — 관사 없이 쓰여 어떠한 남성과의 결합도 없음을 강조.' },
+    { v:'34', word:'γινώσκω', lemma:'γινώσκω', trans:'기노스코', pos:'동사 · 현재 능동 직설법 1단', cat:'verb', key:true, mean:'알다 (성적 결합의 셈어적 완곡어법, 히브리어 ידע) — 현재까지 순결한 동정녀 상태.' },
+    { v:'35', word:'Πνεῦμα Ἅγιον', lemma:'πνεῦμα ἅγιος', trans:'프뉴마 하기온', pos:'명사·형용사 · 중성 주격 단수', cat:'noun', key:true, mean:'성령 — 관사 없이 문두에 위치하여 창조와 생명의 신적 주체를 강조.' },
+    { v:'35', word:'ἐπελεύσεται', lemma:'ἐπέρχομαι', trans:'에펠류세타이', pos:'동사 · 미래 디포넌트 직설법 3단', cat:'verb', key:true, mean:'임하리라 — 눅 1:35(성육신)과 행 1:8(오순절)을 잇는 누가의 성령 임재 동사.' },
+    { v:'35', word:'δύναμις', lemma:'δύναμις', trans:'뒤나미스', pos:'명사 · 여성 주격 단수', cat:'noun', key:true, mean:'능력, 권능 — 성령과 평행을 이루며 하나님의 창조적 실행 능력을 지시.' },
+    { v:'35', word:'Ὑψίστου', lemma:'ὕψιστος', trans:'휩시스투', pos:'형용사(명사적) · 남성 소유격 단수', cat:'noun', key:true, mean:'지극히 높으신 이의 — 구약 엘 엘리온(אֵל עֶלְיוֹן)을 잇는 누가의 선호 칭호.' },
+    { v:'35', word:'ἐπισκιάσει', lemma:'ἐπισκιάζω', trans:'에피스키아세이', pos:'동사 · 미래 능동 직설법 3단', cat:'verb', key:true, mean:'덮으시리니 — LXX 출 40:35 성막 영광 구름의 임재, 변화산(눅 9:34)과 연결.' },
+    { v:'35', word:'γεννώμενον', lemma:'γεννάω', trans:'겐노메논', pos:'동사 · 현재 수동 분사 중성 주격 단수', cat:'verb', key:false, mean:'태어날 아이(나실 바) — 중성 관사 τό와 함께 장래 탄생할 거룩한 아기를 지칭.' },
+    { v:'35', word:'κληθήσεται', lemma:'καλέω', trans:'클레데세타이', pos:'동사 · 미래 수동 직설법 3단', cat:'verb', key:false, mean:'일컬어지리라 — 셈어적 어법으로 "그 본질대로 인정받고 드러날 것이다"는 의미.' },
+    { v:'36', word:'συνείληφεν', lemma:'συλλαμβάνω', trans:'쉬네일레펜', pos:'동사 · 완료 능동 직설법 3단', cat:'verb', key:false, mean:'이미 임신하였다 — 엘리사벳의 기적이 이미 완료되어 6개월째 지속 중임을 확증.' },
+    { v:'36', word:'στείρᾳ', lemma:'στεῖρα', trans:'스테이라', pos:'형용사(명사적) · 여성 여격 단수', cat:'noun', key:false, mean:'불임의 여인 — 생식 기능이 완전히 멈춰 인간적으로 출산이 불가능한 상태.' },
+    { v:'37', word:'ἀδυνατήσει', lemma:'ἀδυνατέω', trans:'아뒤나테세이', pos:'동사 · 미래 능동 직설법 3단', cat:'verb', key:true, mean:'불가능하리라 — 부정어 οὐκ과 결합해 LXX 창 18:14의 언약적 전능성을 선포(신약 2회).' },
+    { v:'37', word:'ῥῆμα', lemma:'ῥῆμα', trans:'레마', pos:'명사 · 중성 주격 단수', cat:'noun', key:true, mean:'선포된 말씀 / 사건 — 37절("모든 말씀")과 38절("당신의 말씀")을 잇는 핵심 고리.' },
+    { v:'38', word:'Ἰδού', lemma:'ἰδού', trans:'이두', pos:'감탄사(부정과거 명령형 기원)', cat:'other', key:false, mean:'보라 / 보십시오 — 주저 없이 자신을 주님 앞에 내어드리는 결단의 감탄사.' },
+    { v:'38', word:'δούλη', lemma:'δούλη', trans:'둘레', pos:'명사 · 여성 주격 단수', cat:'noun', key:true, mean:'여종 — 주인(Κύριος)께 전적으로 속한 종. 신약 3회 전부 누가–행전(눅 1:38, 48; 행 2:18).' },
+    { v:'38', word:'γένοιτό', lemma:'γίνομαι', trans:'게노이토', pos:'동사 · 부정과거 디포넌트 희구법 3단', cat:'verb', key:true, mean:'이루어지기를 원합니다 — 체념이 아닌 적극적 소망과 기쁨의 순종을 담는 희구법.' }
+  ];
+
+  var curPVerse = 'all', curPCat = 'all';
+  function renderParsing() {
+    var tbody = document.getElementById('parsingBody');
+    var rows = parsingData.filter(function(item) {
+      var vOk = (curPVerse === 'all' || item.v === curPVerse);
+      var cOk = (curPCat === 'all') || (curPCat === 'key' && item.key) || (item.cat === curPCat);
+      return vOk && cOk;
+    });
+    tbody.innerHTML = rows.map(function(r) {
+      return '<tr>' +
+        '<td><strong>' + r.v + '절</strong></td>' +
+        '<td><div class="greek-word">' + r.word + '</div><div style="font-size:0.8rem;color:var(--subtle);">원형: ' + r.lemma + '</div></td>' +
+        '<td>' + r.trans + '</td>' +
+        '<td><span class="tag-chip ' + (r.key ? 'key' : '') + '">' + r.pos + '</span></td>' +
+        '<td>' + r.mean + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+  document.querySelectorAll('[data-pverse]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      curPVerse = btn.getAttribute('data-pverse');
+      document.querySelectorAll('[data-pverse]').forEach(function(b) { b.classList.toggle('active', b === btn); });
+      renderParsing();
+    });
+  });
+  document.querySelectorAll('[data-pcat]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      curPCat = btn.getAttribute('data-pcat');
+      document.querySelectorAll('[data-pcat]').forEach(function(b) { b.classList.toggle('active', b === btn); });
+      renderParsing();
+    });
+  });
+  renderParsing();
+
+  /* ==================== PAGE 02: 8 TRANSLATIONS ==================== */
+  var translations = [
+    {
+      lang:'ko', name:'개역개정 (NKRV)',
+      text:'(34) 마리아가 천사에게 말하되 나는 남자를 알지 못하니 어찌 이 일이 있으리이까 (35) 천사가 대답하여 이르되 성령이 네게 임하시고 지극히 높으신 이의 능력이 너를 덮으시리니 이러므로 나실 바 거룩한 이는 하나님의 아들이라 일컬어지리라 (36) 보라 네 친족 엘리사벳도 늙어서 아들을 배었느니라 본래 임신하지 못한다고 알려진 이가 이미 여섯 달이 되었나니 (37) 대저 하나님의 모든 말씀은 능하지 못하심이 없느니라 (38) 마리아가 이르되 주의 여종이오니 말씀대로 내게 이루어지이다 하매 천사가 떠나가니라',
+      note:'37절 "하나님의 모든 말씀(πᾶν ῥῆμα)"의 직역 구조를 충실히 살리고, 38절을 "주의 여종"으로 정제.'
+    },
+    {
+      lang:'ko', name:'새번역 (RNKSV)',
+      text:'(34) 마리아가 천사에게 말하였다. "나는 남자를 알지 못하는데, 어떻게 이런 일이 있겠습니까?" (35) 천사가 마리아에게 대답하였다. "성령이 그대에게 임하시고, 더없이 높으신 분의 능력이 그대를 감싸 줄 것이다. 그러므로 태어날 아기는 거룩한 분이요, 하나님의 아들이라고 불릴 것이다. (36) 보아라, 그대의 친척 엘리사벳도 늙어서 임신하였다. 임신하지 못하는 여자라 불리던 그가 임신한 지 벌써 여섯 달이 되었다. (37) 하나님께는 불가능한 일이 없다." (38) 마리아가 말하였다. "보십시오, 나는 주님의 여종입니다. 당신의 말씀대로 나에게 이루어지기를 바랍니다." 천사는 마리아에게서 떠나갔다.',
+      note:'35절 "감싸 줄 것이다", 38절 "보십시오(Ἰδού)"와 "이루어지기를 바랍니다(희구법)"의 어감을 생생히 번역.'
+    },
+    {
+      lang:'ko', name:'개역한글 (KRV)',
+      text:'(34) 마리아가 천사에게 말하되 나는 사내를 알지 못하니 어찌 이 일이 있으리이까 (35) 천사가 대답하여 가로되 성령이 네게 임하시고 지극히 높으신 이의 능력이 너를 덮으시리니 이러므로 나실바 거룩한 자는 하나님의 아들이라 일컬으리라 (36) 보라 네 친족 엘리사벳도 늙어서 아들을 배었느니라 본래 수태하지 못한다 하던 이가 이미 여섯 달이 되었나니 (37) 대저 하나님의 모든 말씀은 능치 못하심이 없느니라 (38) 마리아가 가로되 주의 계집 종이오니 말씀대로 내게 이루어지이다 하매 천사가 떠나가니라',
+      note:'고전적 예배 문체. 38절 "주의 계집 종"으로 δούλη의 낮아진 종의 신분을 직설적으로 표현.'
+    },
+    {
+      lang:'en', name:'ESV',
+      text:'(34) And Mary said to the angel, "How will this be, since I am a virgin?" (35) And the angel answered her, "The Holy Spirit will come upon you, and the power of the Most High will overshadow you; therefore the child to be born will be called holy—the Son of God. (36) And behold, your relative Elizabeth in her old age has also conceived a son, and this is the sixth month with her who was called barren. (37) For nothing will be impossible with God." (38) And Mary said, "Behold, I am the servant of the Lord; let it be to me according to your word." And the angel departed from her.',
+      note:'35절 "overshadow", 38절 "Behold"와 "let it be to me according to your word"로 원문 구조를 균형 있게 유지.'
+    },
+    {
+      lang:'en', name:'NIV',
+      text:'(34) "How will this be," Mary asked the angel, "since I am a virgin?" (35) The angel answered, "The Holy Spirit will come on you, and the power of the Most High will overshadow you. So the holy one to be born will be called the Son of God. (36) Even Elizabeth your relative is going to have a child in her old age, and she who was said to be unable to conceive is in her sixth month. (37) For no word from God will ever fail." (38) "I am the Lord\'s servant," Mary answered. "May your word to me be fulfilled." Then the angel left her.',
+      note:'37절을 "For no word from God will ever fail"로 번역해 πᾶν ῥῆμα(하나님의 말씀)의 실패 없음을 탁월하게 부각.'
+    },
+    {
+      lang:'en', name:'NRSVue',
+      text:'(34) Mary said to the angel, "How can this be, since I am a virgin?" (35) The angel said to her, "The Holy Spirit will come upon you, and the power of the Most High will overshadow you; therefore the child to be born will be holy; he will be called Son of God. (36) And now, your relative Elizabeth in her old age has also conceived a son, and this is the sixth month for her who was said to be barren. (37) For nothing will be impossible with God." (38) Then Mary said, "Here am I, the servant of the Lord; let it be with me according to your word." Then the angel departed from her.',
+      note:'38절 Ἰδού를 소명 응답어인 "Here am I"(내가 여기 있나이다)로 번역해 구약 선지자 소명과의 연속성을 살림.'
+    },
+    {
+      lang:'en', name:'NASB (2020)',
+      text:'(34) But Mary said to the angel, "How will this be, since I am a virgin?" (35) The angel answered and said to her, "The Holy Spirit will come upon you, and the power of the Most High will overshadow you; for that reason also the holy Child will be called the Son of God. (36) And behold, even your relative Elizabeth herself has conceived a son in her old age, and she who was called infertile is now in her sixth month. (37) For nothing will be impossible with God." (38) And Mary said, "Behold, the Lord\'s bond-servant; may it be done to me according to your word." And the angel departed from her.',
+      note:'38절 δούλη를 "bond-servant"(속박된 종)로 직역해 주권적 소속감을 명확히 드러냄.'
+    },
+    {
+      lang:'en', name:'KJV',
+      text:'(34) Then said Mary unto the angel, How shall this be, seeing I know not a man? (35) And the angel answered and said unto her, The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God. (36) And, behold, thy cousin Elisabeth, she hath also conceived a son in her old age: and this is the sixth month with her, who was called barren. (37) For with God nothing shall be impossible. (38) And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word. And the angel departed from her.',
+      note:'34절 "seeing I know not a man"과 38절 "handmaid of the Lord"로 헬라어 원어 직역에 가장 충실.'
+    }
+  ];
+
+  function renderTranslations(filter) {
+    var tbody = document.getElementById('transBody');
+    var list = translations.filter(function(t) { return filter === 'all' || t.lang === filter; });
+    tbody.innerHTML = list.map(function(t) {
+      return '<tr>' +
+        '<td><strong>' + t.name + '</strong></td>' +
+        '<td style="font-family:' + (t.lang === 'ko' ? 'var(--font-serif)' : 'Georgia, serif') + '; line-height:1.82; color:var(--ink);">' + t.text + '</td>' +
+        '<td style="font-size:0.86rem; color:var(--muted);">' + t.note + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+  document.querySelectorAll('[data-tfilter]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var f = btn.getAttribute('data-tfilter');
+      document.querySelectorAll('[data-tfilter]').forEach(function(b) { b.classList.toggle('active', b === btn); });
+      renderTranslations(f);
+    });
+  });
+  renderTranslations('all');
+
+  /* ==================== PAGE 02: 6 DRIVE COMMENTARIES ==================== */
+  var commentaries = [
+    {
+      id: 'wbc',
+      title: 'WBC 35A 누가복음(상)',
+      author: '존 놀랜드 (John Nolland) · 솔로몬 출판',
+      pages: '원본 p.178–187',
+      focus: '셈어적 어법 · 출 40:35 성막 구름 · 새 창조 기독론',
+      summary: '마리아의 질문(34절)은 사가랴와 달리 불신이 아닌 자연스러운 물음이며, 35절의 ἐπισκιάζω(덮으시리니)는 이교 신화가 아닌 출 40:35 성막 구름의 임재에서 유래한 성령의 창조 사역임을 논증합니다. 37절은 아브라함처럼 없는 것을 있게 하시는 하나님을 신뢰하라는 촉구이며, 38절의 "주의 여종"은 구약의 소명 응답(삼상 1:11, 25:41)과 연결됩니다.',
+      pastoral: '목회 적용: 성육신은 이교 신화의 변용이 아니라 기존 인류와 구별된 하나님의 유일무이한 새 창조 사역입니다. 설교자는 마리아의 순종을 성막에 임하시는 하나님의 주도권 안에서 선포해야 합니다.',
+      fullParagraphs: ['주석 전문은 저작권 보호를 위해 공개용 예시에서 뺐습니다. 가지고 계신 주석 파일을 첨부하면 이 자리에 해당 단락이 들어갑니다.']
+    },
+    {
+      id: 'ivp',
+      title: 'IVP 성경주석 (신약) · 누가복음',
+      author: 'D. A. 카슨 외 편집 · IVP',
+      pages: '원본 p.201–203',
+      focus: '동정녀 탄생의 역사성 · 성막 영광 · 거룩한 자의 신성',
+      summary: '마리아의 34절 질문 덕분에 천사는 예수님이 단순한 양자적 메시아가 아니라 성령의 권능으로 태어날 확실한 하나님의 아들이심을 밝히게 됩니다. "덮으시리니"는 성적 관계가 아닌 출 40:35 성막 영광의 임재이며, "거룩한 자"는 하나님의 본성을 공유하는 신적 구별을 뜻합니다.',
+      pastoral: '목회 적용: 동정녀 탄생의 핵심은 마리아의 동정 자체가 아니라 "인간의 성적 관계가 아닌 하나님의 권능으로 오신 참 하나님의 아들"이라는 긍정적 복음의 선언에 있습니다.',
+      fullParagraphs: ['주석 전문은 저작권 보호를 위해 공개용 예시에서 뺐습니다. 가지고 계신 주석 파일을 첨부하면 이 자리에 해당 단락이 들어갑니다.']
+    },
+    {
+      id: 'lab',
+      title: 'LAB 주석 03 · 누가복음',
+      author: '브루스 바톤 외 · 그랜트 오스본 편 · 성서유니온',
+      pages: '원본 p.61–65',
+      focus: '마리아의 믿음의 모험 · 참 하나님과 참 인간 · 실천적 순종',
+      summary: '13세 전후의 어린 정혼녀 마리아가 파혼, 생계 박탈, 수치, 심지어 미친 여자 취급을 당할 위험을 감수하고서도 누구와도 상의하거나 득실을 따지지 않고 자발적으로 순종한 "믿음의 모험"을 조명합니다. 의사 누가의 역사적 증언과 본회퍼의 기독론 통찰을 결합합니다.',
+      pastoral: '목회 적용: 마지막 막다른 길에 내몰리고 나서야 헌신하는 태도를 내려놓고, 오늘 말씀 앞에서 계산기를 덮고 자발적으로 순종하는 제자의 자리로 초대합니다.',
+      fullParagraphs: ['주석 전문은 저작권 보호를 위해 공개용 예시에서 뺐습니다. 가지고 계신 주석 파일을 첨부하면 이 자리에 해당 단락이 들어갑니다.']
+    },
+    {
+      id: 'how',
+      title: '두란노 HOW 주석 36 · 누가복음',
+      author: '허주 교수 (1장 본문연구) · 두란노아카데미',
+      pages: '원본 p.112–114',
+      focus: '하나님의 전적 주권 · 선행 은혜 · 요한과 예수의 유비적 우월성',
+      summary: '누가복음 1–2장 내러티브의 진짜 주인공은 요한이나 마리아가 아니라 구원 계획을 주도하시는 하나님 자신임을 천명합니다. 마리아의 순종(38절)을 칭찬하기에 앞서 그녀에게 이미 베푸신 하나님의 선행 은혜(28절)를 주목하며, 37절 선언에 대한 마리아의 순수한 신앙을 사가랴와 대조합니다.',
+      pastoral: '목회 적용: 설교가 "마리아처럼 순종하자"는 도덕주의로 흐르지 않도록, 먼저 "하나님의 은혜와 전능하신 말씀(37절)이 순종을 가능하게 하신다"는 복음의 순서를 지켜야 합니다.',
+      fullParagraphs: ['주석 전문은 저작권 보호를 위해 공개용 예시에서 뺐습니다. 가지고 계신 주석 파일을 첨부하면 이 자리에 해당 단락이 들어갑니다.']
+    },
+    {
+      id: 'oxford',
+      title: '옥스퍼드 원어성경대전 106 · 누가복음 1–8장',
+      author: '제자원 편찬위원회 · 제자원',
+      pages: '원본 p.91–96, 102–105',
+      focus: '절별 원어 분해 · 레마의 생동감 · 마리아 순종과 겟세마네 기도 연결',
+      summary: '34–38절 모든 단어의 헬라어 어순과 시제를 세밀히 분해합니다. 35절 문두의 "성령(프뉴마 하기온)" 배치, 36절 "스테이라(생식 기능 완전 정지)", 37절 "레마(생생한 목소리로 선포된 말씀)", 38절 "이두(보라) + 둘레(여종)"를 분석하고, 마리아의 순종을 예수님의 겟세마네 기도(눅 22:42)와 직결합니다.',
+      pastoral: '목회 적용: 진정한 은혜는 세상적 형통만이 아니라 그리스도의 고난에 동참하는 특권이며, 믿음의 열매인 순종은 마리아의 고백에서 예수님의 겟세마네 기도로 이어집니다.',
+      fullParagraphs: ['주석 전문은 저작권 보호를 위해 공개용 예시에서 뺐습니다. 가지고 계신 주석 파일을 첨부하면 이 자리에 해당 단락이 들어갑니다.']
+    },
+    {
+      id: 'calvin',
+      title: '칼빈 신약성경주석 01 · 공관복음 조화 I',
+      author: '존 칼빈 (John Calvin) · 신교출판사',
+      pages: '원본 p.79–85',
+      focus: '경탄의 질문 · 신비의 구름 · 말씀 안의 전능성 · 적극적 소망의 순종',
+      summary: '마리아의 34절 질문은 불신이 아니라 경탄과 겸손의 물음이며, 35절의 "덮으심"은 인간의 호기심을 가리는 은밀한 신비의 구름이라고 해석합니다. 37절의 전능성은 하나님의 뜻과 말씀을 떠나 사변적으로 따지는 것이 아니라 약속된 말씀의 성취로 이해해야 하며, 38절은 소극적 체념이 아닌 적극적 소망과 헌신임을 강조합니다.',
+      pastoral: '목회 적용: 불신앙은 자기를 하나님의 손에서 빼내려 하지만, 참된 신앙은 자기 생각의 반론을 스스로 억제하고 "주의 종"으로 주님의 지휘 아래 기꺼이 내세웁니다.',
+      fullParagraphs: ['주석 전문은 저작권 보호를 위해 공개용 예시에서 뺐습니다. 가지고 계신 주석 파일을 첨부하면 이 자리에 해당 단락이 들어갑니다.']
+    }
+  ];
+
+  var allExpanded = false;
+  var curCFilter = 'all';
+
+  function renderCommentaries() {
+    var box = document.getElementById('commContainer');
+    var list = commentaries.filter(function(c) { return curCFilter === 'all' || c.id === curCFilter; });
+    box.innerHTML = list.map(function(c) {
+      var paras = c.fullParagraphs.map(function(p) {
+        return '<p>' + p.replace(/^(\[원본 [^\]]+\])\s*/, '<span class="orig-page">$1</span>') + '</p>';
+      }).join('');
+      return '<article class="comm-card" data-cid="' + c.id + '">' +
+        '<div class="comm-head">' +
+          '<div>' +
+            '<h3 class="comm-title">' + c.title + '</h3>' +
+            '<div class="comm-meta">' + c.author + ' · ' + c.pages + ' · 핵심초점: ' + c.focus + '</div>' +
+          '</div>' +
+          '<button type="button" class="tool-btn toggle-comm-btn" data-cid="' + c.id + '">' + (allExpanded ? '주석 전문 접기' : '주석 전문 펼치기') + '</button>' +
+        '</div>' +
+        '<p class="comm-summary">' + c.summary + '</p>' +
+        '<div class="comm-pastoral">' + c.pastoral + '</div>' +
+        '<div class="comm-full ' + (allExpanded ? 'open' : '') + '" id="comm-full-' + c.id + '">' + paras + '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  document.getElementById('commContainer').addEventListener('click', function(e) {
+    var btn = e.target.closest('.toggle-comm-btn');
+    if (!btn) return;
+    var cid = btn.getAttribute('data-cid');
+    var full = document.getElementById('comm-full-' + cid);
+    if (!full) return;
+    var isOpen = full.classList.toggle('open');
+    btn.textContent = isOpen ? '주석 전문 접기' : '주석 전문 펼치기';
+  });
+
+  document.querySelectorAll('[data-cfilter]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      curCFilter = btn.getAttribute('data-cfilter');
+      document.querySelectorAll('[data-cfilter]').forEach(function(b) { b.classList.toggle('active', b === btn); });
+      renderCommentaries();
+    });
+  });
+
+  var toggleAllBtn = document.getElementById('toggleAllCommBtn');
+  toggleAllBtn.addEventListener('click', function() {
+    allExpanded = !allExpanded;
+    toggleAllBtn.textContent = allExpanded ? '전체 전문 접기' : '전체 전문 펼치기';
+    toggleAllBtn.classList.toggle('active', allExpanded);
+    renderCommentaries();
+  });
+  renderCommentaries();
+
+  /* ==================== PAGE 06: 12-QUESTION INTERACTIVE WORKBOOK ==================== */
+  var wbStages = [
+    {
+      stage: '1단계 · 관찰 (Observation)',
+      badge: '본문이 무엇을 말하는가',
+      questions: [
+        { id:'q1', q:'34절에서 마리아가 천사에게 던진 질문과, 18절에서 사가랴가 던진 질문의 표현 차이는 무엇입니까?' },
+        { id:'q2', q:'35절에서 천사가 설명하는 잉태의 주체(두 가지 표현)와 태어날 아기의 호칭(두 가지)을 그대로 적어 보십시오.' },
+        { id:'q3', q:'36–37절에서 천사가 마리아에게 들려준 표적과, 37절·38절에 반복되는 핵심 단어(말씀/레마)는 어떻게 연결됩니까?' }
+      ]
+    },
+    {
+      stage: '2단계 · 해석 (Interpretation)',
+      badge: '본문이 무엇을 의미하는가',
+      questions: [
+        { id:'q4', q:'35절의 "지극히 높으신 이의 능력이 너를 덮으시리니(ἐπισκιάσει)"가 출애굽기 40:35의 성막 구름과 연결될 때, 예수님의 탄생은 어떤 신학적 의미를 갖습니까?' },
+        { id:'q5', q:'1세기 유대 정혼 관습(신 22:23–24)을 고려할 때, 마리아가 38절의 순종을 결단하며 감수해야 했던 현실적·사회적 대가는 무엇이었습니까?' },
+        { id:'q6', q:'37절 "대저 하나님의 모든 말씀은 능하지 못하심이 없느니라"는 막연한 긍정 사고와 어떻게 다르며, 하나님의 언약과 어떤 관계가 있습니까?' }
+      ]
+    },
+    {
+      stage: '3단계 · 묵상 (Meditation)',
+      badge: '내 영혼에 무엇을 물으시는가',
+      questions: [
+        { id:'q7', q:'최근 내 삶에서 "어찌 이 일이 있으리이까"라고 탄식하거나 막막함을 느꼈던 불가능의 영역은 무엇입니까?' },
+        { id:'q8', q:'나는 하나님 앞에서 사가랴처럼 확실한 계산과 안전장치를 먼저 요구하는 편입니까, 아니면 마리아처럼 말씀의 능력을 신뢰하며 나아가는 편입니까?' },
+        { id:'q9', q:'마리아가 "주의 여종"이라는 정체성을 고백했을 때, 오늘 내가 세상의 평가나 체면보다 우선해야 할 나의 영적 정체성은 무엇입니까?' }
+      ]
+    },
+    {
+      stage: '4단계 · 적용 (Application)',
+      badge: '이번 주 무엇을 실천할 것인가',
+      questions: [
+        { id:'q10', q:'하나님이 내게 엘리사벳처럼 붙여 주신 신앙의 동역자·격려자는 누구이며, 이번 주 그분과 어떤 은혜를 나누겠습니까?' },
+        { id:'q11', q:'내 계획과 고집을 내려놓고 "말씀대로 내게 이루어지이다"라고 순종해야 할 구체적인 영역(가정·직장·사역 중 한 가지)을 적어 보십시오.' },
+        { id:'q12', q:'오늘 본문을 붙들고 내 영혼과 공동체를 위해 드리는 한 문장 결단 기도를 작성해 보십시오.' }
+      ]
+    }
+  ];
+
+  var WB_KEY = 'luke134_workbook_v1';
+  var wbState = { answers: {}, done: {} };
+  try {
+    var saved = safeGet(WB_KEY);
+    if (saved) {
+      var parsed = JSON.parse(saved);
+      if (parsed && typeof parsed === 'object') {
+        wbState.answers = parsed.answers || {};
+        wbState.done = parsed.done || {};
+      }
+    }
+  } catch (e) { /* ignore */ }
+
+  function saveWbState() {
+    safeSet(WB_KEY, JSON.stringify(wbState));
+  }
+
+  function updateWbProgress() {
+    var total = 12;
+    var count = 0;
+    wbStages.forEach(function(st) {
+      st.questions.forEach(function(item) {
+        if (wbState.done[item.id]) count++;
+      });
+    });
+    var pct = Math.round((count / total) * 100);
+    document.getElementById('wbProgressText').textContent = count + ' / ' + total + ' 완료 (' + pct + '%)';
+    document.getElementById('wbProgressFill').style.width = pct + '%';
+  }
+
+  function renderWorkbook() {
+    var container = document.getElementById('wbContainer');
+    container.innerHTML = '';
+    wbStages.forEach(function(st) {
+      var sec = document.createElement('div');
+      sec.className = 'wb-stage';
+      var h = document.createElement('h2');
+      h.className = 'wb-stage-title';
+      h.innerHTML = st.stage + ' <span class="tag-chip">' + st.badge + '</span>';
+      sec.appendChild(h);
+
+      st.questions.forEach(function(item, i) {
+        var isDone = !!wbState.done[item.id];
+        var wrap = document.createElement('div');
+        wrap.className = 'wb-item' + (isDone ? ' done' : '');
+        wrap.setAttribute('data-qid', item.id);
+
+        var qRow = document.createElement('div');
+        qRow.className = 'wb-q-row';
+
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'wb-check';
+        cb.id = 'chk-' + item.id;
+        cb.checked = isDone;
+
+        var lbl = document.createElement('label');
+        lbl.className = 'wb-q-text';
+        lbl.setAttribute('for', cb.id);
+        lbl.textContent = item.id.toUpperCase() + '. ' + item.q;
+
+        qRow.appendChild(cb);
+        qRow.appendChild(lbl);
+
+        var ta = document.createElement('textarea');
+        ta.className = 'wb-textarea';
+        ta.placeholder = '묵상과 답변을 자유롭게 기록하세요 (자동 저장)...';
+        ta.value = wbState.answers[item.id] || '';
+
+        cb.addEventListener('change', function() {
+          wbState.done[item.id] = cb.checked;
+          wrap.classList.toggle('done', cb.checked);
+          saveWbState();
+          updateWbProgress();
+        });
+
+        ta.addEventListener('input', function() {
+          wbState.answers[item.id] = ta.value;
+          saveWbState();
+        });
+
+        wrap.appendChild(qRow);
+        wrap.appendChild(ta);
+        sec.appendChild(wrap);
+      });
+      container.appendChild(sec);
+    });
+    updateWbProgress();
+  }
+  renderWorkbook();
+
+  // Copy workbook with fallback
+  document.getElementById('copyWbBtn').addEventListener('click', function() {
+    var lines = ['[누가복음 1장 34–38절 연구 워크북]', ''];
+    wbStages.forEach(function(st) {
+      lines.push('■ ' + st.stage);
+      st.questions.forEach(function(item) {
+        var mark = wbState.done[item.id] ? '[완료]' : '[미완료]';
+        var ans = (wbState.answers[item.id] || '').trim() || '(미작성)';
+        lines.push(mark + ' ' + item.q);
+        lines.push('  → ' + ans);
+      });
+      lines.push('');
+    });
+    var text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showToast('워크북 전체 답변이 클립보드에 복사되었습니다.');
+      }).catch(function() {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  function fallbackCopy(text) {
+    var tmp = document.createElement('textarea');
+    tmp.value = text;
+    tmp.style.position = 'fixed';
+    tmp.style.opacity = '0';
+    document.body.appendChild(tmp);
+    tmp.select();
+    try {
+      document.execCommand('copy');
+      showToast('워크북 전체 답변이 클립보드에 복사되었습니다.');
+    } catch (e) {
+      showToast('복사에 실패했습니다. 텍스트를 직접 선택해 복사해 주세요.');
+    }
+    document.body.removeChild(tmp);
+  }
+
+  // In-page reset modal
+  var resetModal = document.getElementById('resetModal');
+  document.getElementById('resetWbBtn').addEventListener('click', function() {
+    resetModal.classList.add('open');
+  });
+  document.getElementById('cancelResetBtn').addEventListener('click', function() {
+    resetModal.classList.remove('open');
+  });
+  resetModal.addEventListener('click', function(e) {
+    if (e.target === resetModal) resetModal.classList.remove('open');
+  });
+  document.getElementById('confirmResetBtn').addEventListener('click', function() {
+    wbState = { answers: {}, done: {} };
+    safeRemove(WB_KEY);
+    renderWorkbook();
+    resetModal.classList.remove('open');
+    showToast('워크북이 초기화되었습니다.');
+  });
+
+  /* ==================== INIT ==================== */
+  window.addEventListener('load', function() {
+    initGeoMap();
+  });
+})();
+</script>
+</body>
+</html>
